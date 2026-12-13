@@ -21,7 +21,7 @@ export const profile = {
       start: "2026-05",
       end: null,
       summary:
-        "Product team of a Barcelona proptech for co-ownership of second homes (~50 homes, ~400 owners). Works side by side with Customer Support, Operations and Interior Design. Owns the main back-office, built the chat in the owner app, and builds the agentic layer on top: Lola, the AI agent for owners, an MCP tool layer with Claude widgets for the team, and invoice automation.",
+        "Product team of VIVLA, a Madrid proptech for co-ownership of second homes (~50 homes, ~400 owners). Works side by side with Customer Support, Operations and Interior Design. Owns the main back-office, built the chat in the owner app, and builds the agentic layer on top: Lola, the AI agent for owners, an MCP tool layer with Claude widgets for the team, and invoice automation.",
       highlights: [
         "Agents built with Mastra and the Vercel AI SDK, tools exposed over MCP, evals and Langfuse tracing.",
         "AI-native workflow: Claude Code, Cursor and Conductor with parallel agents and spec-driven development.",

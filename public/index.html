@@ -388,7 +388,7 @@
           <ul id="details-0" class="details" hidden>
             <li><strong>Main back-office.</strong> I built the platform our teams use every day. I still own it and extend it as their work changes.<small>React, TanStack Query, NestJS, PostgreSQL</small></li>
             <li><strong>In-app chat.</strong> I built the conversation space where owners talk to the team and ask for help.<small>React Native, Expo, Stream Chat</small></li>
-            <li><strong>Lola.</strong> I built the AI agent that answers owners in that chat. When a person takes over, the agent hands them a summary.<small>TypeScript, Mastra, Vercel AI SDK, Langfuse</small></li>
+            <li><strong>Lola.</strong> I built Lola, the AI agent that runs first-line support for owners in that chat: she checks their bookings, home and tickets through our tools and brings in the right teammate only when a person is needed.<small>TypeScript, Mastra, Vercel AI SDK, Langfuse</small></li>
             <li><strong>MCP tools and Claude widgets.</strong> I gave teams access to internal tools from Claude. Each tool declares who can use it and what it can change.<small>MCP, NestJS, Zod, Claude</small></li>
             <li><strong>Invoice automation.</strong> I automated invoice processing as part of the internal agent tools.<small>TypeScript, AI agents</small></li>
             <li><strong>Agent evaluation.</strong> I trace production runs and check changes against an evaluation dataset before release.<small>Mastra, Langfuse, TypeScript</small></li>
@@ -631,30 +631,30 @@
         slug:'vivla', name:'VIVLA', year:'2025', type:'Product engineering', url:'https://vivla.com',
         palette:'#c09578;--tone:#632b22', tile:'A shared home', crop:'70% 50%',
         intro:'Several people can own a second home together. They use the same app to talk to the team that looks after it.',
-        work:[['Main back-office','I proposed and built the platform that the teams use to run the homes. I still own it. Its ticketing system replaced Zendesk.'],['In-app chat','I rebuilt the owner app, built its chat and added surveys with NPS and PostHog analytics.'],['Lola','I built the owner-facing AI agent inside that chat. When an owner needs a person, the team gets a summary of the conversation.'],['MCP tools and Claude widgets','I built the agent tools for Customer Support, Operations and Architecture & Interior Design. I also built widgets so the teams can use the tools in Claude.'],['Invoice automation','I automated invoice processing as part of that work.']],
+        work:[['Main back-office','I proposed and built the platform that the teams use to run the homes. I still own it. Its ticketing system replaced Zendesk.'],['In-app chat','I rebuilt the owner app, built its chat and added surveys with NPS and PostHog analytics.'],['Lola','Lola runs first-line support for owners inside that chat. She works through the same tools as the team and brings in a person only when one is needed. 380+ owners have talked to her in 1,300+ conversations.'],['MCP tools and Claude widgets','I built the agent tools for Customer Support, Operations and Architecture & Interior Design. I also built widgets so the teams can use the tools in Claude.'],['Invoice automation','I automated invoice processing as part of that work.']],
         stack:'React Native, Expo, Stream Chat, React, TanStack Query, NestJS, PostgreSQL, TypeScript, Mastra, MCP, Vercel AI SDK, Langfuse.',
-        metrics:'The team supports about 400 owners across roughly 50 homes. Each month, Lola handles [number] conversations and the team automates [number] invoices.',
+        metrics:'The team supports about 400 owners across roughly 50 homes. 380+ owners have talked to Lola in 1,300+ conversations, the team works inside Claude through 250+ tools and 15 widgets, and ~300 supplier invoices a month go from inbox to bank on their own.',
         captions:['Co-ownership illustration','Architectural detail']
       },{
         slug:'buildylab', name:'BuildyLab', year:'2026', type:'AI studio', url:'https://buildylab.com',
         palette:'#ff784a;--tone:#1b1510', tile:'One process', crop:'80% 47%', shot:'buildylab',
         intro:'My studio helps teams put AI to work on a task that takes up too much of their day.',
         work:[['Choosing the task','I sit down with the team and start with one process. The site shows what that looks like for an incoming order.'],['Checking an order','In the example, an agent reads an order, checks each reference against the company’s system and flags a price difference.']],
-        stack:'AI agents and integrations with the software each team already uses.', metrics:'Each pilot covers one process. Time saved per week: [number] hours.',
+        stack:'AI agents and integrations with the software each team already uses.', metrics:'Each pilot covers one process of a real business, from the first interview to an agent in production.',
         captions:['Studio home page','Order processing example']
       },{
         slug:'pampa-boats', logo:'pampaboats', name:'Pampa Boats', year:'2024', type:'Boat rentals', url:'https://pampaboats.com',
         palette:'#8abcca;--tone:#112338', tile:'A day at sea', crop:'32% 40%', shot:'pampa',
         intro:'I run a boat rental company in Cambrils. I also build the software we use to run it.',
         work:[['Before the trip','I built the marketing site and the booking system. Guests can look at the boats and choose a day on the water.'],['Behind the scenes','I built dashboards to follow the finances and fitted the boats with tracking hardware.']],
-        stack:'A booking system, a marketing site, finance dashboards and onboard hardware.', metrics:'[number] bookings per season.',
+        stack:'A booking system, a marketing site, finance dashboards and onboard hardware.', metrics:'Bookings, payments, finance dashboards and GPS on the boats, all built and run by me.',
         captions:['Rental site','Booking page detail']
       },{
         slug:'setalu', name:'Setalú', year:'2025', type:'Lighting & fabrication', url:'https://setalu.com',
         palette:'#f4d28a;--tone:#164c45', tile:'Light in layers', crop:'78% 52%', shot:'setalu',
         intro:'I design and sell lamps. Each one starts as a shape I can change by adjusting a set of parameters.',
         work:[['From a shape to a lamp','I design the form, then 3D print it. The ridges you see when the light comes on are part of the shade itself.'],['The shop','I sell the lamps through a Shopify store. The product photography shows the light on a table, at the scale you’d see at home.']],
-        stack:'Parametric design, 3D printing and Shopify.', metrics:'[number] lamps sold.',
+        stack:'Parametric design, 3D printing and Shopify.', metrics:'Parametric designs, 3D printed in-house and sold online.',
         captions:['Lamp collection','Shade and base']
       },{
         slug:'flipr', name:'Flipr', year:'2025', type:'Deal discovery', url:'https://flipr.jferreiros.com',
@@ -675,7 +675,7 @@
         palette:'#ffc459;--tone:#8b2c18', tile:'Empanadas', crop:'50% 50%',
         intro:'A catering business built around empanadas.',
         work:[['The launch','I helped get the catering business off the ground. The gallery pairs the original wordmark with an illustration for this case study.']],
-        stack:'No software stack to share for this launch.', metrics:'[number] catering orders.',
+        stack:'No software stack to share for this launch.', metrics:'Brand, menu and ordering set up from scratch with my mother.',
         captions:['Brand illustration','Empanada illustration']
       }
     ];
