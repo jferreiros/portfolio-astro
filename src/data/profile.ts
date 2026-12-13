@@ -1,0 +1,88 @@
+export const profile = {
+  name: "Joaquín Ferreiros",
+  title: "AI Product Engineer",
+  location: "Barcelona, Spain",
+  url: "https://jferreiros.com",
+  image: "https://jferreiros.com/me.jpg",
+  summary:
+    "I take AI agents from idea to production, side by side with the teams that use them. Startup enthusiast; building BuildyLab.",
+  availability: "Open to interesting conversations.",
+  links: {
+    github: "https://github.com/jferreiros",
+    linkedin: "https://www.linkedin.com/in/joaquin-ferreiros",
+    x: "https://x.com/joacofdev",
+    buildylab: "https://buildylab.com",
+  },
+  work: [
+    {
+      company: "VIVLA",
+      url: "https://vivla.com",
+      role: "AI Product Engineer",
+      start: "2026-05",
+      end: null,
+      summary:
+        "First and only AI engineer at a ~40-person proptech for co-ownership of second homes. Forward-deployed across Support, Operations and Product: LLM agents in production for customer support and home maintenance, plus internal agents for operations.",
+      highlights: [
+        "Agents built with Mastra and the Vercel AI SDK, tools exposed over MCP, evals and Langfuse tracing.",
+        "AI-native workflow: Claude Code, Cursor and Conductor with parallel agents and spec-driven development.",
+      ],
+    },
+    {
+      company: "VIVLA",
+      url: "https://vivla.com",
+      role: "Full Stack Developer",
+      start: "2025-04",
+      end: "2026-05",
+      summary: "Consumer mobile app and internal product suite.",
+      highlights: [
+        "Rebuilt the consumer mobile app from scratch (React Native + Expo) for 300+ clients, with a WhatsApp-grade support chat.",
+        "Pitched and built an internal suite used daily by operations and marketing: ticketing that replaced Zendesk, in-app surveys, event-driven notifications (React, TanStack Query, NestJS, PostgreSQL).",
+      ],
+    },
+    {
+      company: "Meetoptics",
+      role: "Full Stack Developer",
+      start: "2024-03",
+      end: "2025-04",
+      summary: "Marketplace of optical products for scientists (Vue.js, Node.js, AWS).",
+      highlights: [],
+    },
+    {
+      company: "Emailing Network",
+      role: "Full Stack Developer",
+      start: "2021-10",
+      end: "2024-03",
+      summary: "Systems behind 5M+ marketing emails a day (React, TypeScript, Symfony, AWS, Kubernetes).",
+      highlights: [],
+    },
+  ],
+  ventures: [
+    { name: "BuildyLab", url: "https://buildylab.com", since: "2026", summary: "AI studio: AI working inside real businesses." },
+    { name: "Pampa Boats", url: "https://pampaboats.com", since: "2024", summary: "Boat rental company in Cambrils, run with my father. I automated it: booking system, marketing site, finance dashboards and GPS on the boats." },
+    { name: "Setalú", url: "https://setalu.com", since: "2025", summary: "Lamp brand: parametric 3D-printed designs sold on Shopify." },
+    { name: "Flipr", url: "https://flipr.jferreiros.com", since: "2025", summary: "Deal-hunting platform built about 90% with AI agents." },
+    { name: "Argenpats", url: "https://argenpats.com", since: "2024", summary: "Directory of Argentine businesses in Barcelona." },
+    { name: "Kiki Empanadas", since: "2025", summary: "Helped my mother launch a catering business." },
+  ],
+  story: [
+    "Started many ventures; most never launched, each one taught me something.",
+    "Abaratalo (2016-2018): online wholesale groceries with a friend; real sales from ads, a van for deliveries, stopped when competing on price needed more capital.",
+    "DeTutti Store and Celustore: Shopify and Facebook Ads e-commerce, refurbished phones from the US.",
+    "Fábrica de Postres (2020): dark kitchen on delivery apps during the pandemic; sold to a friend before moving to Spain.",
+    "Dixson Marketing: my brand for building websites for family, friends and clients.",
+    "Moved to Barcelona in 2020, learned to code, became a full-stack developer and then an AI engineer.",
+  ],
+  hackathons: [
+    "HackSpain 2026: winner of the Prosper AI track (voice agent that answers a clinic's phone).",
+    "HackBarna 2025: won the Glovo and Amazon challenges.",
+    "HackIAmm by Damm: 2nd prize.",
+  ],
+  skills: {
+    "AI & agents": ["Mastra", "Vercel AI SDK", "MCP", "Langfuse", "Evals", "Claude Code", "Cursor"],
+    Frontend: ["React", "React Native", "Expo", "Astro", "TanStack", "Tailwind CSS", "TypeScript"],
+    Backend: ["Node.js", "Hono", "NestJS", "PostgreSQL", "Supabase", "Drizzle"],
+    Infra: ["Vercel", "Coolify", "Docker", "Cloudflare", "AWS"],
+  },
+  education: "One year of mechanical engineering and six months of industrial design, then self-taught.",
+  languages: ["Spanish", "English"],
+} as const;
