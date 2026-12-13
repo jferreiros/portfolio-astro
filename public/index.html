@@ -35,15 +35,16 @@
     svg {width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
     .solid {fill:currentColor;stroke:none}
     .symbols {position:absolute;width:0;height:0}
-    img {display:block;max-width:100%;filter:grayscale(1)}
+    img {display:block;max-width:100%}
     [hidden] {display:none!important}
     .row,.bar,.links,.cue,.mode,.location,.available,.more,.back,.book,.social a {display:flex;align-items:center;gap:12px}
     .bar,.base,.article-bar {justify-content:space-between;padding-inline:var(--edge)}
     .bar {position:fixed;z-index:5;inset:0 0 auto;height:var(--bar);background:linear-gradient(#0304069c,transparent);transition:height .3s,background .3s}
     .away .bar,.read .bar {height:72px;background:#040609ed;backdrop-filter:blur(16px)}
-    .logo {display:flex;align-items:flex-end;width:53px;padding:10px 0;gap:1px}
+    .logo {display:flex;align-items:center;padding:10px 0;gap:1px}
     .logo svg {width:43px;height:auto}
-    .logo:after {margin-bottom:2px}
+    .logo img {width:30px;height:30px;border-radius:50%;margin-right:10px;outline:1px solid #649aff80}
+    .logo:after {align-self:flex-end;margin-bottom:2px}
     .logo:after,h1:after {content:'';background:var(--blue);display:inline-block;width:7px;height:7px;border-radius:50%}
     .links {gap:clamp(20px,3vw,60px);font-size:15px;color:#d9dce3;letter-spacing:-.018em}
     .links a,.back,.more,.social a {min-height:44px;display:inline-flex;align-items:center}
@@ -62,17 +63,17 @@
     .universe {overflow:hidden;background:#030406;--space:1;--land:0;--mist:0}
     .stars {height:120%;background-size:cover;opacity:.85}
     .aura,.orbit {position:absolute;left:var(--x);top:var(--y);width:var(--diameter);aspect-ratio:1;transform:translate(-50%,-50%);opacity:var(--space)}
-    .aura {border-radius:50%;background:#080d16;box-shadow:-14px -16px 55px #286de551,-18px -22px 135px #2369ea36,-30px -18px 240px #205bb31e}
-    .orbit {width:calc(var(--diameter) * 1.46);height:auto;overflow:visible;color:#8ca8da;stroke-width:.7}
+    .aura {border-radius:50%;background:#080d16;box-shadow:-5px -6px 20px #286de556,-10px -12px 65px #2369ea45}
+    .orbit {width:calc(var(--diameter) * 1.46);height:auto;overflow:visible;color:#8ca8da;stroke-width:6}
     .orbit circle {fill:#dceaff;stroke:#5798ff;filter:drop-shadow(0 0 3px #4692ff) drop-shadow(0 0 7px #388aff)}
     .atmosphere {background:radial-gradient(ellipse at 33% 61%,#3982ff24,transparent 60%),linear-gradient(transparent 16%,#326bdd12 41%,#497fff69 63%,transparent 74%);opacity:var(--land)}
     .universe:after {content:'';position:absolute;inset:0;background:linear-gradient(transparent 69%,#030406ae 96%),radial-gradient(ellipse,#255cbf05 45%,#0005),linear-gradient(#03040633 0%,#0c1c38 19%,#60a4ff 32%,#2f65bba6 39%,#091531dd 85%),var(--clouds) center / cover;opacity:var(--mist)}
     main {position:relative}
     .departure {padding-bottom:68svh}
-    .hero {height:max(100svh,640px);position:sticky;top:0;display:flex;align-items:center;isolation:isolate;padding:0 var(--inset)}
+    .hero {height:max(100svh,640px);position:sticky;top:0;display:grid;grid-template-columns:54% 46%;align-items:center;isolation:isolate;padding:0 var(--inset)}
     .hero:before {content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#030406b8,transparent 21%),linear-gradient(90deg,#0304063d,transparent 58%)}
-    .portrait {position:absolute;width:var(--size);left:var(--face);top:var(--hair);transform:translateX(-50%);z-index:-1;mask-image:linear-gradient(black 78%,#000b 83%,transparent 98%);filter:drop-shadow(-3px -2px 5px #5276aa4f)}
-    .portrait img {width:100%;clip-path:url(#outline);filter:grayscale(1) contrast(1.12) brightness(.92)}
+    .portrait {grid-column:2;grid-row:1;width:min(33vw,46svh,420px);justify-self:center;border-radius:9%;box-shadow:-1px -1px 1px #85b5ff,0 0 0 1px #3379ff80,-10px -9px 60px #215dcc33}
+    .portrait img {width:100%;border-radius:inherit}
     .identity {position:relative}
     .micro,.year,.kind,.index {font:500 13px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.105em;color:#72a5ff}
     .micro {font-size:clamp(13px,1.05vw,18px);color:#639cff;letter-spacing:.145em}
@@ -112,7 +113,6 @@
     .numbers {display:grid;grid-template-columns:1fr 1fr;gap:40px 8%}
     .numbers p {color:#c5c9d2;line-height:1.45;font-size:17px;letter-spacing:-.015em}
     .numbers strong {display:block;color:#f3f6ff;font-size:clamp(46px,5vw,84px);font-weight:500;letter-spacing:-.07em;margin-bottom:8px;line-height:1}
-    .role > .prose {filter:grayscale(1)}
     .role .row {gap:15px;font-size:20px;font-weight:500;letter-spacing:-.028em}
     .mark {width:42px;height:42px;border-radius:12px;background:#1c2029;display:grid;place-items:center;font-size:17px;font-weight:600}
     .mark img {width:28px}
@@ -123,8 +123,10 @@
     .more[aria-expanded=true] svg {transform:rotate(180deg)}
     .details ul {padding-left:1.05em}
     .details li::marker {color:var(--blue)}
-    .project {display:block;padding:0;top:95px}
-    .project:hover {border-color:#679bff88;color:inherit}
+    .project-card {top:95px;padding:0}
+    .project {display:block}
+    .project-card:hover {border-color:#679bff88}
+    .project:hover {color:inherit}
     .caption {padding:clamp(24px,2.5vw,42px)}
     .caption .row {justify-content:space-between;margin:9px 0 18px}
     .visual {display:block;position:relative;aspect-ratio:1.78;isolation:isolate;container-type:inline-size;background:radial-gradient(ellipse at 40% 10%,#495261,#171c26 80%);border-radius:20px;overflow:hidden}
@@ -157,19 +159,45 @@
     .flow {stroke:#487ac4;stroke-width:2;fill:none}
     .pulse {stroke:#b2d5ff;stroke-dasharray:5 42;animation:signal 1.7s linear infinite}
     @keyframes signal {to {stroke-dashoffset:-94}}
-    .origin h3,.award h3 {margin:12px 0 18px}
+    .origin h3 {margin:12px 0 18px}
     .prints,.gallery {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:32px}
     .prints button,.gallery button {cursor:zoom-in;display:grid;place-items:center;border-radius:9px;background:#151921;overflow:hidden;position:relative}
     .prints img {width:100%;height:100%;position:absolute;object-fit:contain}
     .prints button {aspect-ratio:1}
     .prints button:first-child:nth-last-child(3) {grid-row:span 2;aspect-ratio:auto}
     .prints button:hover img,.gallery button:hover img {opacity:.82}
-    .award {padding-block:32px;border-bottom:1px solid #ffffff26}
-    .award:first-child {padding-top:0}
-    .award:last-child {padding-bottom:0;border:0}
-    .award svg {color:var(--blue);font-size:28px}
-    .award .prose+.prose {margin-top:.4em;color:#a1a9b9}
-    .snow {width:100%;height:auto;max-height:60svh;object-fit:cover;margin-bottom:32px;border-radius:10px;object-position:center 56%}
+    .prints:empty {display:none}
+    .prints button:only-child {grid-column:1/-1;aspect-ratio:auto}
+    .prints button:only-child img {position:static;height:auto;max-height:56svh}
+    .strip {display:flex;gap:10px;margin:0 clamp(20px,2.5vw,42px) 26px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#507cc3 #141922;padding-bottom:10px}
+    .strip button {flex:0 0 auto;scroll-snap-align:start;cursor:zoom-in;background:#151921;border-radius:8px;overflow:hidden}
+    .strip button:focus-visible {outline-offset:-2px}
+    .strip img {height:clamp(92px,9vw,148px);width:auto;max-width:66vw;object-fit:contain}
+    :is(.strip,.gallery,#viewer) img[src*="/logo"] {background:#e4e9f1;padding:12px}
+    .read .strip {margin:24px 0 0}
+    .endpoint,.install {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center}
+    .endpoint {border-top:1px solid #ffffff24;padding:22px 0}
+    .endpoint a {color:#8cb7ff;font:14px/1.55 var(--mono)}
+    .endpoint a:hover {text-decoration:underline}
+    .endpoint p {grid-column:1/-1;color:var(--muted);font-size:15px;line-height:1.5}
+    .endpoint button {grid-column:2;grid-row:1/3}
+    .copy {display:grid;place-items:center;width:42px;height:42px;border-radius:11px;border:1px solid #ffffff30;font-size:18px}
+    .copy:hover,.copy.copied {color:#8cb7ff;border-color:currentColor}
+    .install,.terminal {font:15px/1.6 var(--mono);background:#04070d;border:1px solid #679bff42;border-radius:14px;padding:20px}
+    .install {margin:6px 0 32px;white-space:pre-wrap;font-size:14px}
+    .terminal p+p {margin-top:16px}
+    .terminal b {display:block;color:#9eacbe;font-size:12px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+    .terminal .tool {color:#81afff;font-size:.93em}
+    .typing:after {content:'';display:inline-block;width:.52em;height:1em;vertical-align:text-bottom;background:var(--blue)}
+    .network {display:grid;position:relative;grid-template-columns:1fr 1fr;gap:16px;justify-items:center;align-items:center;isolation:isolate;margin:34px auto;max-width:450px;font:14px/1.4 var(--mono);text-align:center}
+    .network svg {position:absolute;width:100%;height:100%;stroke:#548ae5;stroke-width:1;z-index:-1}
+    .network span {padding:10px 12px;border-radius:10px;background:#101b2c;border:1px solid #5988d799;color:#bdd6ff}
+    .network img {grid-column:1/-1;width:68px;border-radius:50%;border:2px solid var(--blue);box-shadow:0 0 24px #337fff66}
+    .network span:last-child {grid-column:1/-1}
+    .setup p {padding:14px 0;border-top:1px solid #ffffff21}
+    .setup p+p {margin:0}
+    .snow {container-type:size;position:relative;width:100%;height:min(60svh,96vw);margin-bottom:32px;overflow:hidden;border-radius:10px}
+    .snow img {position:absolute;top:50%;left:50%;width:100cqh;height:100cqw;max-width:none;object-fit:cover;transform:translate(-50%,-50%) rotate(90deg)}
     #contact {min-height:132svh;display:flex;align-items:flex-start;padding-block:29svh 0;margin:0;padding-inline:var(--inset);background:linear-gradient(90deg,#030406ab,transparent 78%)}
     .end {position:sticky;top:29svh}
     .end h2 {font-size:clamp(70px,10vw,190px)}
@@ -193,6 +221,7 @@
     .article-copy .micro {margin-bottom:14px}
     .gallery {gap:20px}
     .gallery button {aspect-ratio:1.6}
+    .gallery button:has(img:is([src*="mobile-"],[src*="ig-"],[src*="photo-life"],[src*="photo-luma"],[src*="photo-night"],[src*="photo-pack"])) {aspect-ratio:4/5}
     .gallery img:not(.diagram img) {object-fit:contain;position:absolute;width:100%;height:100%}
     .gallery .diagram {width:100%;border-radius:0}
     .gallery button:has(.diagram) {aspect-ratio:auto}
@@ -209,9 +238,9 @@
     .read .station,.read #contact {margin-top:100px;scroll-margin-top:104px}
     .read .hero:before {display:none}
     .read .hero {position:relative}
+    .read #home {scroll-margin-top:155px}
     .read h1 {font-size:clamp(44px,6.6vw,80px);margin-block:24px}
-    .read .portrait {width:24%;left:auto;top:0;right:0;transform:none;mask:none;filter:none;z-index:0}
-    .read .portrait img {clip-path:none;border-radius:50%}
+    .read .portrait {position:absolute;width:24%;top:0;right:0;border-radius:50%;box-shadow:none}
     .read .pitch {max-width:100%;font-size:20px}
     .read .base {position:static;padding:0;margin-top:25px}
     .read h2,.read .end h2 {font-size:clamp(42px,5vw,62px);margin-bottom:36px}
@@ -227,20 +256,20 @@
       .rail {right:1.2vw}
       .links {gap:20px;font-size:14px}
       .pitch {max-width:40vw}
-      .panel:not(.project) {padding:28px}
-      .read .panel:not(.project) {padding:0}
+      .panel:not(.project-card) {padding:28px}
+      .read .panel:not(.project-card) {padding:0}
     }
     @media(max-width:900px) {
       .rail {display:none}
       .station {display:block;min-height:0;padding-top:18svh;scroll-margin-top:0}
       .heading {position:relative;top:0;margin-bottom:30svh}
-      #contact {padding-top:17svh;background:linear-gradient(#04071088,#040710e3 34%,#040710cc 52%,transparent 75%)}
+      #contact {padding-top:17svh;background:linear-gradient(#04071088,#040710db 30%,transparent 46%)}
       .end {top:17svh}
       .stack {max-width:680px;margin:auto}
       h2 {font-size:clamp(50px,9vw,80px)}
       .hero {height:max(100svh,590px)}
       .available {font-size:14px}
-      .bar .links {gap:18px}
+      .bar .links {gap:12px;font-size:13px}
       .mode {padding-inline:13px;font-size:13px}
       .logo svg {width:36px}
       .read main {margin-inline:auto;width:86%;padding-top:152px}
@@ -256,7 +285,13 @@
       .menu {display:grid;place-items:center;width:32px;height:42px;margin-left:auto;font-size:23px}
       .bar .links {display:none}
       body:not(.read) .menu[aria-expanded=true]+.links {display:grid;inset:100% var(--edge) auto auto;transform:none;gap:0;background:#0b0e15;border:1px solid #ffffff29;border-radius:15px;width:min(245px,85vw);padding:14px 24px;font-size:17px}
-      .hero {align-items:flex-end;height:max(100svh,800px);padding-bottom:109px}
+      .hero {display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:32px;height:auto;min-height:100svh;padding-block:calc(var(--bar) + 28px) 100px}
+      .portrait {width:min(60vw,calc(100vw - 150px),280px)}
+      .install,.terminal {padding:14px;font-size:13px}
+      .endpoint a {font-size:13px;grid-column:1/-1}
+      .endpoint button {grid-row:1}
+      .network {font-size:12px;gap:12px}
+      .network span {padding:9px 7px}
       .hero:before {background:linear-gradient(transparent 40%,#030406b0 62%,#0304067a)}
       .identity {width:100%}
       .micro {font-size:12px}
@@ -274,7 +309,7 @@
       .intro-copy {font-size:20px}
       .orbit {width:calc(var(--diameter) * 1.34)}
       .panel {top:84px;border-radius:16px}
-      .panel:not(.project),.caption {padding:24px 20px}
+      .panel:not(.project-card),.caption {padding:24px 20px}
       .visual,.project .visual {border-radius:15px 15px 0 0}
       .meta {font-size:14px}
       .numbers {gap:28px 18px}
@@ -283,7 +318,8 @@
       .kind,.year {font-size:12px;letter-spacing:.06em}
       .end .social {gap:10px 20px;font-size:15px}
       .end .social svg {font-size:16px}
-      .gallery {grid-template-columns:1fr}
+      .gallery {gap:10px}
+      .gallery button:has(.diagram) {grid-column:1/-1}
       .article-bar {height:62px}
       .article h2 {margin:14px 0 30px;font-size:44px}
       .read .base .social {display:flex}
@@ -310,8 +346,6 @@
     <symbol id="x-logo" viewBox="0 0 24 24"><path d="M18.9 1.5h3.68l-8.04 9.19L24 22.5h-7.41l-5.8-7.58-6.63 7.58H.47l8.6-9.83L0 1.5h7.59l5.24 6.93zM17.6 20.42h2.04L6.48 3.47H4.3z"/></symbol>
     <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-    <symbol id="trophy" viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0ZM7 5H2q0 7 6 7m9-7h5q0 7-6 7m-4 2v6m-5 1h10"/></symbol>
-    <clipPath id="outline" clipPathUnits="objectBoundingBox"><path transform="scale(.0009765625)" d="M0 993Q60 824 134 787Q190 734 350 651L395 632L397 600Q378 580 368 532L361 492Q336 487 329 445Q303 379 337 386L340 389L333 350L328 350L323 307L320 275L326 280L327 249L333 250L333 221L340 225L344 202L352 204L357 183L362 187L372 163L378 163L389 149L396 148L408 132L414 133L428 113L436 115L462 100L469 103L480 98L484 101L508 94L527 99L538 98L554 104L567 104L590 119L607 129L624 144L635 156L647 170L660 190L670 201L673 212L681 221L687 238L692 251L693 271L698 290L699 315L696 349L702 355L696 389Q717 383 712 417L699 462Q694 488 669 498L655 551Q649 577 633 599L636 633Q664 638 691 657Q889 739 931 775Q992 837 1024 990V1024H0Z"/></clipPath>
   </svg>
 
   <div class="universe" aria-hidden="true">
@@ -322,7 +356,7 @@
       <g transform="rotate(-24 500 500)">
         <ellipse cx="500" cy="500" rx="493" ry="125" opacity=".42"/>
         <ellipse cx="500" cy="500" rx="472" ry="117" opacity=".28" stroke-dasharray="2 6"/>
-        <circle cx="82" cy="434" r="3.4"/><circle cx="959" cy="454" r="2.7"/>
+        <circle cx="82" cy="434" r="13"/><circle cx="959" cy="454" r="13"/>
       </g>
     </svg>
     <canvas id="fallback"></canvas><canvas id="scene"></canvas>
@@ -330,12 +364,12 @@
       <g transform="rotate(-24 500 500)">
         <path d="M7 500a493 125 0 0 0 986 0" stroke="#accfff" opacity=".57"/>
         <path d="M28 500a472 117 0 0 0 944 0" stroke-dasharray="2 6" opacity=".48"/>
-        <circle cx="227" cy="604" r="4.3"/><circle cx="876" cy="581" r="3"/>
+        <circle cx="227" cy="604" r="13"/><circle cx="876" cy="581" r="13"/>
       </g>
     </svg>
   </div>
   <header class="bar">
-    <a class="logo" href="#home" aria-label="Home"><svg class="solid" viewBox="0 0 44 30" aria-hidden="true"><path d="M15 2h7l-5 18c-1.4 5-4.8 8-10 8H0l2-6h5c2 0 3-1 3.6-3ZM25 2h19l-1.7 6H30.5l-1.2 4.3h10L37.6 18h-10L25 28h-7Z"/></svg></a>
+    <a class="logo" href="#home" aria-label="Home"><img src="me.jpg" width="30" height="30" alt=""><svg class="solid" viewBox="0 0 44 30" aria-hidden="true"><path d="M15 2h7l-5 18c-1.4 5-4.8 8-10 8H0l2-6h5c2 0 3-1 3.6-3ZM25 2h19l-1.7 6H30.5l-1.2 4.3h10L37.6 18h-10L25 28h-7Z"/></svg></a>
     <button class="menu" aria-label="Menu" aria-controls="primary" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
     <nav id="primary" class="links" aria-label="Main"></nav>
     <button class="mode" aria-pressed="false"><svg aria-hidden="true"><use href="#book-icon"/></svg>Read mode</button>
@@ -348,288 +382,24 @@
     <article class="article"></article>
   </dialog>
   <dialog id="viewer" aria-label="Gallery"><button autofocus>Close ×</button><div></div></dialog>
-  <script type="application/json" id="content">{
- "hero": {
-  "name": "Joaquín Ferreiros",
-  "role": "AI Product Engineer",
-  "line": "I build AI products with the people who use them, from the first conversation to production.",
-  "availability": "Open to interesting conversations.",
-  "based": "Barcelona, Spain"
- },
- "intro": [
-  "I'm Joaquín, an AI product engineer based in Barcelona. I build software next to the people who use it: I sit with support, operations and design teams, find the work that slows them down, and own the answer until it runs in production and keeps running. Today that means AI agents, the tools they act with and the architecture underneath.",
-  "At VIVLA, a Madrid proptech where ~400 owners share ~50 second homes, I designed the company's AI layer: an MCP server with 250+ tools over the back-office I built, Atlas as the company knowledge brain, and a family of agents led by Lola, the AI concierge that looks after our owners.",
-  "I came to code from the business side. I spent years selling things before I wrote software, so I care less about technology for its own sake and more about whether it changes someone's week. I taught myself to code in 2020, worked through email infrastructure at scale, a scientific marketplace and a proptech, and now I spend my days, and a fair share of my nights, figuring out how to build with agents."
- ],
- "numbers_in_context": [
-  {
-   "value": "250+",
-   "label": "MCP tools I designed over VIVLA's back-office"
-  },
-  {
-   "value": "380+",
-   "label": "owners who have talked to Lola"
-  },
-  {
-   "value": "38B",
-   "label": "tokens I ran through coding agents in 2026"
-  },
-  {
-   "value": "3",
-   "label": "hackathon awards in 2025-2026"
-  }
- ],
- "work": [
-  {
-   "company": "VIVLA",
-   "role": "AI Product Engineer",
-   "dates": "May 2026 – present",
-   "place": "Madrid company · remote from Barcelona",
-   "logo": "vivla",
-   "story": "🤝 I'm the product engineer VIVLA's operating teams build with. VIVLA is a Madrid proptech where ~400 owners share ~50 second homes, and every week I sit down with Customer Support, Operations and Interior Design to find the work that slows them down. I own those problems end to end, from discovery and design to the system running in production.\n\n• Designed VIVLA's AI architecture from scratch. The back-office exposes the whole business as an MCP server with 250+ tools, each tagged by role, scope and read/write risk and checked in CI before an agent can use it. Atlas, the company knowledge brain, adds retrieval with reranking and cited sources. On top, a concierge layer runs a family of specialised agents with guardrails, evals and full tracing (TypeScript, NestJS, Mastra, Vercel AI SDK, MCP, Langfuse).\n• Built Lola, the AI concierge that runs first-line support for owners inside the app chat. She knows each owner's bookings, home and open tickets and acts on them through the same tools as the team. 380+ owners have already talked to her in 1,300+ conversations.\n• Moved the team's daily work into Claude with 15 interactive MCP widgets for chats, tickets, homes, bookings, inventory and campaigns. In the last 30 days the team answered 2,100+ owner messages and made 500+ ticket updates without leaving Claude.\n• Automated supplier invoices from inbox to bank: ~300 a month are read by OCR, matched to their home and supplier, checked for duplicates and reconciled with their payment in Qonto. 93% land on the right home with no one typing them in.\n• Shipped agents for internal teams: a support copilot in Slack, an analytics agent that answers business questions over a semantic layer with read-only SQL, and a WhatsApp assistant for the Home Excellence team.\n• Now building: owner campaigns designed and sent from Claude, proactive alerts when a week an owner wants frees up, and a single record per home that every team and agent reads from."
-  },
-  {
-   "company": "VIVLA",
-   "role": "Full Stack Developer",
-   "dates": "Apr 2025 – May 2026",
-   "place": "Remote",
-   "logo": "vivla",
-   "story": "I joined VIVLA to rebuild the owner app and ended up building most of the software the company runs on.\n\n• Rebuilt the owner app from scratch in React Native and Expo, with a customer-support chat that works like WhatsApp under VIVLA's brand: real-time messages, media, read receipts and push notifications. Around 200 messages a day flow through it between ~400 owners and the team (Stream Chat, Sentry, PostHog).\n• Took the initiative to build VIVLA's back-office while operations still lived in Airtable and off-the-shelf tools, and I haven't stopped since. It has grown to 29 modules, from bookings, tickets and cleaning to works, invoices, suppliers and owner finances, and 20 people across Support, Operations, Works and Finance log ~11,700 actions in it every month.\n• Replaced Zendesk with our own ticketing system with SLAs built in, and built an event-driven notification engine that sends 6,000+ messages a month across app chat, push, email and Slack.\n• Built in-app owner surveys with NPS-style scoring and PostHog analytics: 1,160+ responses so far, and the team score rose from 57 to 84 between Q2 and Q4 2026.\n• Engineering: a TypeScript monorepo with a NestJS API, a React back-office and shared packages on PostgreSQL (Supabase), deployed on Railway with CI checks, feature flags and error tracking. I work spec-first with parallel coding agents (Claude Code, Cursor, Conductor), which lets a very small team ship like a much bigger one."
-  },
-  {
-   "company": "MEETOPTICS",
-   "role": "Full Stack Developer",
-   "dates": "Mar 2024 – Apr 2025",
-   "place": "Barcelona · hybrid",
-   "logo": "meetoptics",
-   "story": "MEETOPTICS is the search engine for optics and photonics, where scientists and engineers compare 100,000+ products from 126 suppliers. I worked across the frontend and the serverless backend, helping the team ship the features that connect those buyers with suppliers.\n\n• Rebuilt the search filters for technical specs, so users can narrow a 100,000-product catalogue by ranges, exact values and checklists (Vue.js).\n• Built the quote-request flow end to end, from the form to a serverless backend on AWS (Lambda, API Gateway, CloudWatch, Node.js).\n• Shipped new category and supplier views from Figma designs, and reorganised the blog so content is easier to find."
-  },
-  {
-   "company": "Emailing Network",
-   "role": "Full Stack Developer",
-   "dates": "Oct 2021 – Mar 2024",
-   "place": "Barcelona · hybrid",
-   "logo": "emailingnetwork",
-   "story": "Emailing Network is a Barcelona email-marketing and newsletter group. It publishes commercial newsletters and runs databases, campaigns and CRM for brands, sending 5M+ emails a day. I worked on every layer of the platform behind those sends, from the web apps the team used every day to the queues, pipelines and clusters underneath.\n\n• Built and maintained web apps in React and Angular with TypeScript for the teams that run campaigns and newsletters.\n• Wrote backend services in Node.js and PHP (Symfony, Yii2) following MVC and Domain-Driven Design.\n• Ran the platform on Docker and Kubernetes, with CI/CD on Bitbucket Pipelines and AWS services such as SQS queues and S3 storage.\n• Worked with data at volume: queried and tuned MySQL, PostgreSQL and Redshift, and scheduled data workflows in Python with Airflow.\n• Coordinated projects with other teams and took part in hiring new developers.\n\nThis is where I learned to build for scale: when a system sends millions of emails a day, every queue, query and deploy matters."
-  }
- ],
- "projects": [
-  {
-   "slug": "vivla",
-   "name": "VIVLA · AI layer",
-   "kind": "Work case study",
-   "story": [
-    "VIVLA runs ~50 second homes shared by ~400 owners, and almost everything an owner needs, from a booking change to a broken boiler, used to go through a person. I spent a year building the software the teams work in, and then designed the AI layer on top of it.",
-    "The architecture has three layers. The back-office exposes the business as an MCP server with 250+ tools, each one tagged by role, scope and read/write risk and checked in CI. Atlas is the knowledge brain, with retrieval, reranking and cited sources. On top, a concierge layer runs specialised agents with guardrails, evals and tracing.",
-    "Lola is the face of it: the AI concierge that runs first-line support for owners inside the app chat, with access to their bookings, home and tickets. Behind her, the team works inside Claude through 15 interactive widgets, and ~300 supplier invoices a month go from inbox to bank on their own."
-   ],
-   "facts": [
-    "250+ MCP tools",
-    "15 Claude widgets",
-    "380+ owners served by Lola",
-    "~300 invoices a month automated",
-    "29 back-office modules, 20 daily users"
-   ],
-   "stack": "TypeScript, NestJS, React, React Native, PostgreSQL, Mastra, Vercel AI SDK, MCP, Langfuse"
-  },
-  {
-   "slug": "buildylab",
-   "name": "BuildyLab",
-   "kind": "AI studio · co-founder",
-   "story": [
-    "BuildyLab is the studio I started with my partners to put AI agents to work inside real businesses. We sit with an owner, pick the one process that eats their week, and ship an agent that does it, from the first interview to production.",
-    "It's the same forward-deployed way I work at VIVLA, applied to companies that don't have an engineering team, and a place to try new ways of building before they reach my day job."
-   ],
-   "facts": [
-    "Discovery to production in weeks",
-    "Agents for small and mid-size businesses"
-   ],
-   "stack": "AI agents, MCP, Claude, Vercel AI SDK"
-  },
-  {
-   "slug": "pampa",
-   "name": "Pampa Boats",
-   "kind": "Family business · since 2024",
-   "story": [
-    "Pampa Boats is the boat-rental company I run with my father in Cambrils, on the Costa Daurada. I built everything around the boats: the website and booking system, payments, the finance dashboards we use to run the season and the GPS trackers on board.",
-    "It's a family business that runs like a small tech company, and the place where I learned that the best automation is the one the customer never notices."
-   ],
-   "facts": [
-    "Online bookings and payments",
-    "Finance dashboards",
-    "GPS on every boat"
-   ],
-   "stack": ""
-  },
-  {
-   "slug": "setalu",
-   "name": "Setalú",
-   "kind": "Lamp brand · since 2025",
-   "story": [
-    "Setalú is my lamp brand. Every lamp starts as a parametric model generated in code, so one design can become many sizes and shapes; then I print it in-house and sell it online.",
-    "It's the project where design, code and manufacturing meet, and where I learned how much work sits between a nice render and a product that arrives safely at someone's home."
-   ],
-   "facts": [
-    "Parametric design in code",
-    "3D printed in-house",
-    "Shopify store"
-   ],
-   "stack": ""
-  },
-  {
-   "slug": "argenpats",
-   "name": "Argenpats",
-   "kind": "Side project · since 2024",
-   "story": [
-    "When I moved to Barcelona, finding food and places from home took months of word of mouth. Argenpats is the directory I wish I'd had: Argentine restaurants, shops and services in Barcelona, searchable and on a map, with 40+ verified businesses."
-   ],
-   "facts": [
-    "40+ verified businesses",
-    "Search and map"
-   ],
-   "stack": ""
-  },
-  {
-   "slug": "kiki",
-   "name": "Kiki Empanadas",
-   "kind": "Family side quest",
-   "story": [
-    "Kiki Empanadas is a family catering business that I helped launch: the brand, the menu, the ordering flow and the small systems behind each order. It reminded me that most small businesses don't need more software, they need the right piece of it."
-   ],
-   "facts": [
-    "Brand and menu",
-    "Ordering flow"
-   ],
-   "stack": ""
-  }
- ],
- "origins": [
-  {
-   "year": "Age 15",
-   "title": "Flyers and a backpack",
-   "text": "My first business plan was a stack of flyers and a backpack to sell door to door. I printed everything and never knocked on a single door, but I learned the first lesson: an idea is worth nothing until you put it in front of someone."
-  },
-  {
-   "year": "~2012",
-   "title": "A classifieds site for my town",
-   "text": "I built my first website, an online classifieds board for my town. I never sold a single ad, which is how I learned that a website and a business are two different things."
-  },
-  {
-   "year": "~2014",
-   "title": "SnackFit",
-   "text": "Protein bars inspired by RXBAR: recipe, packaging, a display box and samples at a gym. Every step cost more than I had, and it taught me how far a product is from a good idea.",
-   "images": [
-    "snackfit-display",
-    "snackfit-packs",
-    "snackfit-barra"
-   ]
-  },
-  {
-   "year": "2018",
-   "title": "World Cup foam hands",
-   "text": "I designed Argentina foam hands for the 2018 World Cup, had the designs ready and never sold one. Timing and distribution matter as much as the product.",
-   "images": [
-    "manos-azul",
-    "manos-blanca"
-   ]
-  },
-  {
-   "year": "2016–2018",
-   "title": "Abaratalo",
-   "text": "An online wholesale grocery store with a friend whose father had a supermarket. Ads brought real sales and we did the deliveries ourselves, but competing on price needed capital we didn't have, so we stopped. It was my first real e-commerce.",
-   "images": [
-    "abaratalo-logo",
-    "abaratalo-listado",
-    "abaratalo-reparto"
-   ]
-  },
-  {
-   "year": "2018–2021",
-   "title": "Dixson Marketing, DeTutti and Celustore",
-   "text": "I started building websites and online stores for small businesses under my own brand, ran Shopify stores with Facebook Ads, and imported refurbished iPhones from the US. I studied a year of mechanical engineering and six months of industrial design along the way, then chose to teach myself.",
-   "images": [
-    "dixson-inmobiliaria",
-    "detutti-ad",
-    "celustore-iphone"
-   ]
-  },
-  {
-   "year": "2019–2020",
-   "title": "Fábrica de Postres",
-   "text": "A dessert dark kitchen on delivery apps during the pandemic. I ran it end to end, from production and menu to packaging and orders, and sold it before moving to Spain.",
-   "images": [
-    "fdp-oreo",
-    "fdp-pedidosya",
-    "fdp-cartel",
-    "fdp-chocotorta"
-   ]
-  },
-  {
-   "year": "2020",
-   "title": "Barcelona",
-   "text": "I moved to Barcelona, taught myself to code and became a full-stack developer. Everything I learned selling things came with me."
-  }
- ],
- "about": [
-  "Off the keyboard I'm a sports person: rugby, snow and pretty much any sport with a team. I'm usually the one who organises the team building or the trip with friends.",
-  "I'm also a bit obsessed with how software gets built now. My setup keeps changing: Claude Code and Cursor working in parallel, and my own agents on a home server and a VPS that talk to each other through a shared board and keep context in a shared memory. Not every experiment works; the ones that do end up in how I work the next week."
- ],
- "hackathons": [
-  {
-   "name": "HackSpain 2026",
-   "result": "Winner, Prosper AI track",
-   "what": "A voice agent that answers a clinic's phone."
-  },
-  {
-   "name": "HackBarna 2025",
-   "result": "Won the Glovo and Amazon challenges",
-   "what": ""
-  },
-  {
-   "name": "HackIAmm by Damm",
-   "result": "2nd prize",
-   "what": ""
-  }
- ],
- "contact": {
-  "line": "Open to interesting conversations.",
-  "links": [
-   {
-    "label": "Book a 30-minute call",
-    "url": "BOOKING_URL"
-   },
-   {
-    "label": "LinkedIn",
-    "url": "https://www.linkedin.com/in/joaquin-ferreiros"
-   },
-   {
-    "label": "X",
-    "url": "https://x.com/joacofdev"
-   },
-   {
-    "label": "GitHub",
-    "url": "https://github.com/jferreiros"
-   }
-  ]
- }
-}</script>
+  <script type="application/json" id="content">{"hero": {"name": "Joaquín Ferreiros", "role": "AI Product Engineer", "line": "I build AI products with the people who use them, from the first conversation to production.", "availability": "Open to interesting conversations.", "based": "Barcelona, Spain"}, "intro": ["I'm Joaquín, an AI product engineer based in Barcelona. I build software next to the people who use it: I sit with support, operations and design teams, find the work that slows them down, and own the answer until it runs in production and keeps running. Today that means AI agents, the tools they act with and the architecture underneath.", "At VIVLA, a Madrid proptech where ~400 owners share ~50 second homes, I designed the company's AI layer: an MCP server with 250+ tools over the back-office I built, Atlas as the company knowledge brain, and a family of agents led by Lola, the AI concierge that looks after our owners.", "I came to code from the business side. I spent years selling things before I wrote software, so I care less about technology for its own sake and more about whether it changes someone's week. I taught myself to code in 2020, worked through email infrastructure at scale, a scientific marketplace and a proptech, and now I spend my days, and a fair share of my nights, figuring out how to build with agents."], "numbers_in_context": [{"value": "250+", "label": "MCP tools I designed over VIVLA's back-office"}, {"value": "380+", "label": "owners who have talked to Lola"}, {"value": "38B", "label": "tokens I ran through coding agents in 2026"}, {"value": "1,300+", "label": "conversations Lola has handled with owners"}], "work": [{"company": "VIVLA", "role": "AI Product Engineer", "dates": "May 2026 – present", "place": "Madrid company · remote from Barcelona", "logo": "vivla", "story": "🤖 I design and build the AI layer that VIVLA's owners and operating teams use every day. VIVLA is a Madrid proptech where ~400 owners share ~50 second homes, and I work forward-deployed with Customer Support, Operations and Interior Design: each week we look at what still needs a person, and I own the answer from discovery to production.\n\n• Designed the three layers every agent at VIVLA runs on. The back-office is one MCP server with 250+ tools, and each tool carries a role, a scope and a read/write risk level that CI checks, so an agent never gets more access than the person it works for. Atlas, the knowledge brain, answers with retrieval, reranking and cited sources. The concierge layer runs specialised agents with guardrails, evals and full tracing (TypeScript, NestJS, Mastra, Vercel AI SDK, Langfuse).\n• Built Lola, the AI concierge whose job is to run first-line support for owners on her own. She knows each owner's bookings, home and open tickets, and acts through the same tools as the team. 380+ owners have talked to her in 1,300+ conversations.\n• Brought the team's daily work into Claude with 15 interactive MCP widgets for chats, tickets, homes, bookings, inventory and campaigns. In 30 days the team answered 2,100+ owner messages and made 500+ ticket updates from Claude.\n• Automated supplier invoices from inbox to bank. About 300 a month are read by OCR, matched to their home and supplier, checked for duplicates and reconciled in Qonto, and 93% land on the right home with no one typing them in.\n• Shipped agents for internal teams: a support copilot in Slack, an analytics agent that answers business questions over a semantic layer with read-only SQL, and a WhatsApp assistant for the Home Excellence team.\n• Now building: owner campaigns designed and sent from Claude, alerts when a week an owner wants frees up, and one record per home that every team and agent reads from."}, {"company": "VIVLA", "role": "Full Stack Developer", "dates": "Apr 2025 – May 2026", "place": "Remote", "logo": "vivla", "story": "I joined VIVLA to rebuild the owner app and ended up owning the back-office every team works in and the chat owners use to reach us.\n\n• Rebuilt the owner app from scratch in React Native and Expo, with a customer-support chat that works like WhatsApp under VIVLA's brand: real-time messages, media, read receipts and push notifications. Around 200 messages a day flow through it between ~400 owners and the team (Stream Chat, Sentry, PostHog).\n• Took the initiative to build VIVLA's back-office while operations still lived in Airtable and off-the-shelf tools, and I haven't stopped since. It has grown to 29 modules, from bookings, tickets and cleaning to works, invoices, suppliers and owner finances, and 20 people across Support, Operations, Works and Finance log ~11,700 actions in it every month.\n• Replaced Zendesk with our own ticketing system with SLAs built in, and built an event-driven notification engine that sends 6,000+ messages a month across app chat, push, email and Slack.\n• Built in-app owner surveys with NPS-style scoring and PostHog analytics: 1,160+ responses so far. The team score they track has since gone from 57 to 84.\n• Engineering: a TypeScript monorepo with a NestJS API, a React back-office and shared packages on PostgreSQL (Supabase), deployed on Railway with CI checks, feature flags and error tracking. I work spec-first with parallel coding agents (Claude Code, Cursor, Conductor), which lets a very small team ship like a much bigger one."}, {"company": "MEETOPTICS", "role": "Full Stack Developer", "dates": "Mar 2024 – Apr 2025", "place": "Barcelona · hybrid", "logo": "meetoptics", "story": "MEETOPTICS is the search engine for optics and photonics, where scientists and engineers compare 100,000+ products from 126 suppliers. I worked across the frontend and the serverless backend, helping the team ship the features that connect those buyers with suppliers.\n\n• Rebuilt the search filters for technical specs, so users can narrow a 100,000-product catalogue by ranges, exact values and checklists (Vue.js).\n• Built the quote-request flow end to end, from the form to a serverless backend on AWS (Lambda, API Gateway, CloudWatch, Node.js).\n• Shipped new category and supplier views from Figma designs, and reorganised the blog so content is easier to find."}, {"company": "Emailing Network", "role": "Full Stack Developer", "dates": "Oct 2021 – Mar 2024", "place": "Barcelona · hybrid", "logo": "emailingnetwork", "story": "Emailing Network is a Barcelona email-marketing and newsletter group. It publishes commercial newsletters and runs databases, campaigns and CRM for brands, sending 5M+ emails a day. I worked on every layer of the platform behind those sends, from the web apps the team used every day to the queues, pipelines and clusters underneath.\n\n• Built and maintained web apps in React and Angular with TypeScript for the teams that run campaigns and newsletters.\n• Wrote backend services in Node.js and PHP (Symfony, Yii2) following MVC and Domain-Driven Design.\n• Ran the platform on Docker and Kubernetes, with CI/CD on Bitbucket Pipelines and AWS services such as SQS queues and S3 storage.\n• Worked with data at volume: queried and tuned MySQL, PostgreSQL and Redshift, and scheduled data workflows in Python with Airflow.\n• Coordinated projects with other teams and took part in hiring new developers.\n\nThis is where I learned to build for scale: when a system sends millions of emails a day, every queue, query and deploy matters."}], "projects": [{"slug": "vivla", "name": "VIVLA · AI layer", "kind": "Work case study", "story": ["VIVLA runs ~50 second homes shared by ~400 owners, and almost everything an owner needs, from a booking change to a broken boiler, used to go through a person. I spent a year building the software the teams work in, and then designed the AI layer on top of it.", "The architecture has three layers. The back-office exposes the business as an MCP server with 250+ tools, each one tagged by role, scope and read/write risk and checked in CI. Atlas is the knowledge brain, with retrieval, reranking and cited sources. On top, a concierge layer runs specialised agents with guardrails, evals and tracing.", "Lola is the face of it: the AI concierge that runs first-line support for owners inside the app chat, with access to their bookings, home and tickets. Behind her, the team works inside Claude through 15 interactive widgets, and ~300 supplier invoices a month go from inbox to bank on their own."], "facts": ["250+ MCP tools", "15 Claude widgets", "380+ owners served by Lola", "~300 invoices a month automated", "29 back-office modules, 20 daily users"], "stack": "TypeScript, NestJS, React, React Native, PostgreSQL, Mastra, Vercel AI SDK, MCP, Langfuse"}, {"slug": "buildylab", "name": "BuildyLab", "kind": "AI studio · co-founder", "story": ["BuildyLab is the studio I started with my partners to put AI agents to work inside real businesses. We sit with an owner, pick the one process that eats their week, and ship an agent that does it, from the first interview to production.", "It's the same forward-deployed way I work at VIVLA, applied to companies that don't have an engineering team, and a place to try new ways of building before they reach my day job."], "facts": ["Discovery to production in weeks", "Agents for small and mid-size businesses"], "stack": "AI agents, MCP, Claude, Vercel AI SDK"}, {"slug": "pampa", "name": "Pampa Boats", "kind": "Family business · since 2024", "story": ["Pampa Boats is the boat-rental company I run with my father in Cambrils, on the Costa Daurada. I built everything around the boats: the website and booking system, payments, the finance dashboards we use to run the season and the GPS trackers on board.", "It's a family business that runs like a small tech company, and the place where I learned that the best automation is the one the customer never notices."], "facts": ["Online bookings and payments", "Finance dashboards", "GPS on every boat"], "stack": ""}, {"slug": "setalu", "name": "Setalú", "kind": "Lamp brand · since 2025", "story": ["Setalú is my lamp brand. Every lamp starts as a parametric model generated in code, so one design can become many sizes and shapes; then I print it in-house and sell it online.", "It's the project where design, code and manufacturing meet, and where I learned how much work sits between a nice render and a product that arrives safely at someone's home."], "facts": ["Parametric design in code", "3D printed in-house", "Shopify store"], "stack": ""}, {"slug": "argenpats", "name": "Argenpats", "kind": "Side project · since 2024", "story": ["When I moved to Barcelona, finding food and places from home took months of word of mouth. Argenpats is the directory I wish I'd had: Argentine restaurants, shops and services in Barcelona, searchable and on a map, with 40+ verified businesses."], "facts": ["40+ verified businesses", "Search and map"], "stack": ""}, {"slug": "kiki", "name": "Kiki Empanadas", "kind": "Family side quest", "story": ["Kiki Empanadas is a family catering business that I helped launch: the brand, the menu, the ordering flow and the small systems behind each order. It reminded me that most small businesses don't need more software, they need the right piece of it."], "facts": ["Brand and menu", "Ordering flow"], "stack": ""}], "origins": [{"year": "~2012", "title": "Del Viso Online", "text": "At 15 I built my first website: Del Viso Online, a classifieds board for the town where I grew up. I printed flyers and handed them out to get people posting. I never sold a single ad, and that is how I learned that a website and a business are two different things.", "images": ["delviso", "delviso-flyer"]}, {"year": "~2014", "title": "SnackFit", "text": "Protein bars inspired by RXBAR: recipe, packaging, a display box and samples at a gym. Every step cost more than I had, and it taught me how far a product is from a good idea.", "images": ["snackfit-display", "snackfit-packs", "snackfit-barra"]}, {"year": "2018", "title": "World Cup foam hands", "text": "I designed Argentina foam hands for the 2018 World Cup, had the designs ready and never sold one. Timing and distribution matter as much as the product.", "images": ["manos-azul", "manos-blanca"]}, {"year": "2016–2018", "title": "Abaratalo", "text": "An online wholesale grocery store with a friend whose father had a supermarket. Ads brought real sales and we did the deliveries ourselves, but competing on price needed capital we didn't have, so we stopped. It was my first real e-commerce.", "images": ["abaratalo-logo", "abaratalo-listado", "abaratalo-reparto"]}, {"year": "2018–2021", "title": "Dixson Marketing, DeTutti and Celustore", "text": "I started building websites and online stores for small businesses under my own brand, ran Shopify stores with Facebook Ads, and imported refurbished iPhones from the US. I studied a year of mechanical engineering and six months of industrial design along the way, then chose to teach myself.", "images": ["dixson-inmobiliaria", "detutti-ad", "celustore-iphone"]}, {"year": "2019–2020", "title": "Fábrica de Postres", "text": "A dessert dark kitchen on delivery apps during the pandemic. I ran it end to end, from production and menu to packaging and orders, and sold it before moving to Spain.", "images": ["fdp-oreo", "fdp-pedidosya", "fdp-cartel", "fdp-chocotorta"]}, {"year": "2020", "title": "Barcelona", "text": "I moved to Barcelona, taught myself to code and became a full-stack developer. Everything I learned selling things came with me."}], "about": ["Off the keyboard I'm a sports person: rugby, snow and pretty much any sport with a team. I'm usually the one who organises the team building or the trip with friends.", "I'm also a bit obsessed with how software gets built now. My setup keeps changing: Claude Code and Cursor working in parallel, and my own agents on a home server and a VPS that talk to each other through a shared board and keep context in a shared memory. Not every experiment works; the ones that do end up in how I work the next week."], "contact": {"line": "Open to interesting conversations.", "links": [{"label": "Book a 30-minute call", "url": "BOOKING_URL"}, {"label": "LinkedIn", "url": "https://www.linkedin.com/in/joaquin-ferreiros"}, {"label": "X", "url": "https://x.com/joacofdev"}, {"label": "GitHub", "url": "https://github.com/jferreiros"}]}, "agents": {"title": "Built for agents too", "intro": "Most of my work is agents, so this site talks to them as well. Point your agent at it and ask whether I fit your role: it reads the same facts you do, from structured sources, not a scraped page.", "endpoints": [{"label": "MCP server", "value": "https://jferreiros.com/mcp", "note": "Streamable HTTP, 6 read-only tools: get_profile, get_experience, list_ventures, get_story, get_skills, how_to_contact"}, {"label": "llms.txt", "value": "https://jferreiros.com/llms.txt", "note": "The whole profile in plain text for LLMs"}, {"label": "JSON Resume", "value": "https://jferreiros.com/resume.json", "note": "Standard resume schema"}], "install": "claude mcp add --transport http joaquin https://jferreiros.com/mcp", "demo": [{"role": "user", "text": "Is Joaquín a fit for a Forward Deployed Engineer role at an AI startup?"}, {"role": "tool", "text": "get_experience → AI Product Engineer at VIVLA · MCP server with 250+ tools · Lola, AI concierge for first-line support"}, {"role": "tool", "text": "how_to_contact → open to forward-deployed and product engineering roles · book a 30-minute call"}, {"role": "agent", "text": "Strong fit on the forward-deployed side: he works every week with support and operations and ships agents to production. Book a call from his site."}], "setup_title": "How I build", "setup": ["Claude Code and Cursor running in parallel on every task", "My own agents on a home server and a VPS, sharing a task board and a memory", "38B+ tokens through coding agents in 2026", "Spec first, then parallel agents, then evals before anything ships"]}}</script>
   <script>
     'use strict';
     const select = selector => document.querySelector(selector);
     const all = selector => [...document.querySelectorAll(selector)];
     const content = JSON.parse(select('#content').textContent);
-    const {hero, contact, projects} = content;
+    const {hero, contact, projects, agents} = content;
     const icon = (id, solid = false) => `<svg aria-hidden="true" class="${solid ? 'solid' : ''}"><use href="#${id}"/></svg>`;
     const paragraphs = lines => lines.map(line => `<p class="prose">${line}</p>`).join('');
     const photo = (src, alt = '') => `<img src="${src}" alt="${alt}" loading="lazy" decoding="async">`;
     const stage = (body, type = '') => `<div class="stage"><article class="panel ${type}">${body}</article></div>`;
-    const chapters = {home:'Home',who:'Who I am',work:'Work',projects:'Projects',origins:'How I got here',hackathons:'Hackathons',about:'About',contact:'Contact'};
+    const chapters = {home:'Home',who:'Who I am',work:'Work',projects:'Projects',origins:'How I got here',about:'About',agents:'Agents',contact:'Contact'};
     const chapterIds = Object.keys(chapters);
     const menuLinks = ids => ids.map(id => `<a href="#${id}"><span>${chapters[id]}</span></a>`).join('');
-    select('.links').innerHTML = menuLinks(['who','work','projects','about','contact']);
+    select('.links').innerHTML = menuLinks(['who','work','projects','about','agents','contact']);
     select('.rail').innerHTML = select('.toc').innerHTML = menuLinks(chapterIds);
     const chapterNumber = id => `<span class="index" aria-hidden="true">0${chapterIds.indexOf(id)}</span>`;
-    const chapter = (id, body) => `<section class="station" id="${id}"><div class="heading">${chapterNumber(id)}<h2>${chapters[id]}</h2></div><div class="stack">${body}</div></section>`;
+    const chapter = (id, body) => `<section class="station" id="${id}"><div class="heading">${chapterNumber(id)}<h2>${id==='agents' ? agents.title : chapters[id]}</h2></div><div class="stack">${body}</div></section>`;
     const [booking, ...profiles] = contact.links;
     function social(labels) {
       const symbols = ['linkedin','x-logo','github'];
@@ -655,11 +425,11 @@
     }
     const media = {
       vivla:[],
-      buildylab:['desktop-1-hero.jpg','mobile-hero.jpg','ig-post-email-to-erp.png','desktop-2-what-we-do.jpg','desktop-3-pilot.jpg','ig-post-one-process-one-pilot.png'],
-      pampa:['desktop-1-hero.jpg','mobile-hero.jpg','ig-cove-turquoise.png','desktop-2-boats.jpg','ig-wake-golden-hour.png','desktop-3-ready-to-sail.jpg'],
-      setalu:['desktop-1-hero.jpg','mobile-hero.jpg','photo-life-green.jpg','photo-lineup8-on.jpg','photo-night-desk.jpg','photo-luma-life-lightblue.jpg','desktop-2-colors.jpg','desktop-3-nubo-at-home.jpg'],
-      argenpats:['desktop-1-hero.jpg','mobile-hero.jpg','desktop-2-directory-map.jpg'],
-      kiki:['desktop-hero.jpg','photo-cut-beef-empanada.jpg','photo-overhead-spread.jpg','photo-red-check-basket.jpg','photo-tray-labelled-empanadas.jpg']
+      buildylab:['desktop-1-hero.jpg','mobile-hero.jpg','ig-post-email-to-erp.png','desktop-2-what-we-do.jpg','desktop-3-pilot.jpg','ig-post-one-process-one-pilot.png','ig-post-automate-processes.png','ig-post-invoice-vs-delivery-note.png','logo-mark.svg'],
+      pampa:['desktop-1-hero.jpg','mobile-hero.jpg','ig-cove-turquoise.png','desktop-2-boats.jpg','ig-wake-golden-hour.png','desktop-3-ready-to-sail.jpg','ig-sailing-sunset.png','logo-wordmark-navy.svg'],
+      setalu:['desktop-1-hero.jpg','mobile-hero.jpg','photo-life-green.jpg','photo-lineup8-on.jpg','photo-night-desk.jpg','photo-luma-life-lightblue.jpg','desktop-2-colors.jpg','desktop-3-nubo-at-home.jpg','photo-hero-d.jpg','photo-pack-on-orange.jpg','logo.png'],
+      argenpats:['desktop-1-hero.jpg','mobile-hero.jpg','desktop-2-directory-map.jpg','desktop-3-top-restaurants.jpg'],
+      kiki:['desktop-hero.jpg','photo-cut-beef-empanada.jpg','photo-overhead-spread.jpg','photo-red-check-basket.jpg','photo-tray-labelled-empanadas.jpg','logo.png']
     };
     function assets(slug) {
       const folder = ({pampa:'pampa-boats',kiki:'kiki-empanadas'})[slug] || slug;
@@ -690,22 +460,70 @@
         <span class="${slug==='kiki'?'print':'phone'}">${photo(second)}</span></span>`;
     }
     function projectCard({slug,name,kind,story}) {
-      return `<div class="stage"><a class="panel project" href="#/p/${slug}">${visual(slug)}<div class="caption"><span class="kind">${kind}</span>
-        <div class="row"><h3>${name}</h3><span class="circle">${icon('external')}</span></div>${paragraphs([story[0]])}</div></a></div>`;
+      const strip = slug==='vivla' ? '' : `<div class="strip">${assets(slug).map((src,index) => enlarge(photo(src,name),name,index)).join('')}</div>`;
+      return `<div class="stage"><article class="panel project-card"><a class="project" href="#/p/${slug}">${visual(slug)}<div class="caption"><span class="kind">${kind}</span>
+        <div class="row"><h3>${name}</h3><span class="circle">${icon('external')}</span></div>${paragraphs([story[0]])}</div></a>${strip}</article></div>`;
     }
     const enlarge = (image,title,index) => `<button aria-label="Enlarge ${title}, ${index+1}">${image}</button>`;
     function origin({year,title,text,images}) {
-      const prints = images ? `<div class="prints">${images.map((file,index) => enlarge(photo(`assets/v2/${file}.jpg`,title),title,index)).join('')}</div>` : '';
+      const prints = images ? `<div class="prints">${images.filter(file => file!=='delviso').map((file,index) => enlarge(photo(`assets/v2/${file}.jpg`,title),title,index)).join('')}</div>` : '';
       return stage(`<span class="year">${year}</span><h3>${title}</h3>${paragraphs([text])}${prints}`,'origin');
     }
-    const awards = content.hackathons.map(({name,result,what}) => `<div class="award">${icon('trophy')}<h3>${name}</h3>${paragraphs([result,what].filter(Boolean))}</div>`).join('');
-    const about = `<img class="snow" src="assets/v2/snow-board.jpg" width="1050" height="1400" loading="lazy" alt="${hero.name}">${paragraphs(content.about)}`;
+    function loadDelViso() {
+      const entry = content.origins.findIndex(item => item.images?.includes('delviso'));
+      const src = 'assets/v2/delviso.jpg';
+      const probe = new Blob([`onmessage = async ({data}) => {
+        const response = await fetch(data).catch(() => null);
+        postMessage(!!response?.ok);
+      }`],{type:'text/javascript'});
+      const url = URL.createObjectURL(probe);
+      const worker = new Worker(url);
+      worker.onmessage = async ({data:exists}) => {
+        worker.terminate();
+        URL.revokeObjectURL(url);
+        if(!exists) return;
+        const image = new Image();
+        image.src = src;
+        if(!await image.decode().then(() => true, () => false)) return;
+        const title = content.origins[entry].title;
+        all('.origin')[entry].querySelector('.prints').innerHTML = enlarge(photo(src,title),title,0);
+      };
+      worker.postMessage(new URL(src,document.baseURI).href);
+    }
+    const copyIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg>';
+    const copyButton = label => `<button class="copy" aria-label="Copy ${label}">${copyIcon}</button>`;
+    const endpoints = agents.endpoints.map(({label,value,note}) => `<div class="endpoint"><strong>${label}</strong><a href="${value}">${value}</a>${copyButton(label)}<p>${note}</p></div>`).join('');
+    const terminal = agents.demo.map(({role,text}) => `<p class="${role}"><b>${role}</b><span>${text}</span></p>`).join('');
+    const setup = `<h3>${agents.setup_title}</h3><div class="network">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M24 8L50 38 76 8M24 68L50 38 76 68M24 68L50 92 76 68"/></svg>
+      <span>Claude Code</span><span>Cursor</span>${photo('me.jpg',hero.name)}<span>home server</span><span>VPS</span><span>task board + memory</span>
+    </div>${paragraphs(agents.setup)}`;
+    const agentPanels = stage(`<p class="intro-copy">${agents.intro}</p>${endpoints}<pre class="install"><code>${agents.install}</code>${copyButton(agents.install)}</pre>`) +
+      stage(`<div class="terminal">${terminal}</div>`) + stage(setup,'setup');
+    const about = `<figure class="snow"><img src="assets/v2/snow-board.jpg" width="1400" height="1050" loading="lazy" alt="${hero.name}"></figure>${paragraphs(content.about)}`;
     const end = `<section id="contact" class="station"><div class="end">${chapterNumber('contact')}<h2>Contact</h2><p>${contact.line}</p>
       <a class="book" target="_blank" rel="noopener noreferrer" hidden>${booking.label}${icon('external')}</a>${social(true)}</div>
       <a class="cue top" href="#home"><span class="circle">${icon('down')}</span>Back to top</a></section>`;
     select('main').innerHTML = home + chapter('who',intro) + chapter('work',content.work.map(workCard).join('')) +
       chapter('projects',projects.map(projectCard).join('')) + chapter('origins',content.origins.map(origin).join('')) +
-      chapter('hackathons',stage(awards)) + chapter('about',stage(about)) + end;
+      chapter('about',stage(about)) + chapter('agents',agentPanels) + end;
+    loadDelViso();
+    for(const button of all('.copy')) {
+      button.onclick = async () => {
+        const source = button.previousElementSibling;
+        try {
+          await navigator.clipboard.writeText(source.textContent);
+          button.classList.add('copied');
+          button.innerHTML = '✓';
+          setTimeout(() => {
+            button.classList.remove('copied');
+            button.innerHTML = copyIcon;
+          },1600);
+        } catch {
+          window.getSelection().selectAllChildren(source);
+        }
+      };
+    }
     if (/^https?:\/\//i.test(window.BOOKING_URL)) {
       select('.book').href = window.BOOKING_URL;
       select('.book').hidden = false;
@@ -764,6 +582,35 @@
     const sections = chapterIds.map(id => document.getElementById(id));
     let reading = false;
     try {reading = localStorage.getItem('portfolio-read')==='true'} catch {}
+    const chat = select('.terminal');
+    const demoObserver = new IntersectionObserver(([entry]) => {
+      if(!entry.isIntersecting) return;
+      demoObserver.disconnect();
+      if(reading || reduced.matches) return;
+      const lines = [...chat.children];
+      for(const line of lines) line.style.visibility='hidden';
+      chat.style.minHeight=chat.offsetHeight+'px';
+      const started = performance.now();
+      function type(now) {
+        let remaining = reading || reduced.matches ? Infinity : now-started;
+        for(const [index,{text}] of agents.demo.entries()) {
+          const line = lines[index];
+          const output = line.lastElementChild;
+          const length = Math.floor(remaining/14);
+          line.style.visibility='visible';
+          output.textContent=text.slice(0,length);
+          output.classList.toggle('typing',length<text.length);
+          remaining-=text.length*14+260;
+          if(remaining<0) {
+            requestAnimationFrame(type);
+            return;
+          }
+        }
+        chat.style.removeProperty('min-height');
+      }
+      requestAnimationFrame(type);
+    });
+    demoObserver.observe(chat);
     const hideMenu = () => menu.setAttribute('aria-expanded','false');
     document.addEventListener('keydown',event => {if(event.key==='Escape') hideMenu()});
     document.addEventListener('click',event => {
@@ -772,7 +619,7 @@
         return;
       }
       hideMenu();
-      const tile = event.target.closest('.gallery button,.prints button');
+      const tile = event.target.closest('.gallery button,.prints button,.strip button');
       if(tile) {
         select('#viewer>div').replaceChildren(tile.firstElementChild.cloneNode(true));
         viewer.showModal();
@@ -896,7 +743,7 @@
           local=position;
           gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
         }`;
-      const geometry = new THREE.IcosahedronGeometry(1,lightweight?32:68);
+      const geometry = new THREE.IcosahedronGeometry(1,lightweight?24:44);
       const points = geometry.attributes.position;
       for(let i=0;i<points.count;i++) {
         const x=points.getX(i), y=points.getY(i), z=points.getZ(i);
@@ -906,17 +753,18 @@
       }
       const material = new THREE.ShaderMaterial({vertexShader,uniforms:{relief:{value:texture}},fragmentShader:`
         uniform sampler2D relief;
+        uniform mat4 modelMatrix;
         varying vec3 local;
         void main(){
-          vec3 sphere=normalize(local);
-          vec3 sampleRock=texture2D(relief,.5+sphere.xy*vec2(.49,-.49)).rgb;
+          vec3 sphere=normalize(mat3(modelMatrix)*local);
+          vec3 sampleRock=texture2D(relief,.5+normalize(local).xy*vec2(.49,-.49)).rgb;
           vec3 slope=vec3(.5-sampleRock.r,sampleRock.g-.5,0.);
           vec3 normal=normalize(sphere+1.85*(slope-sphere*dot(slope,sphere)));
           vec3 sun=normalize(vec3(-.84,.76,-.22));
           float light=max(0.,dot(normal,sun))*smoothstep(-.32,.42,dot(sphere,sun));
           float tone=.021+(.06+light*.54)*(.2+sampleRock.b);
           vec3 color=vec3(.83,.91,1.)*tone;
-          float edge=1.-clamp(dot(sphere,normalize(cameraPosition-local)),0.,1.);
+          float edge=1.-clamp(dot(sphere,normalize(cameraPosition-sphere)),0.,1.);
           float side=.1+.9*smoothstep(-.35,.84,dot(sphere,sun));
           color+=vec3(.11,.37,1.)*side*(.47*pow(edge,4.)+1.25*pow(edge,14.));
           color+=vec3(.55,.72,1.)*side*pow(edge,27.);
@@ -930,16 +778,35 @@
       world.add(ground);
       const stride = 35;
       const stops = [0,4,-5,2,-3,5,0];
+      const riverX = z => 1.65*Math.sin(z*.67)+.52*Math.sin(z*1.12+.5);
       function elevation(x,distance) {
         const stop = Math.max(0,Math.min(6,Math.round(distance/stride)));
-        const dx = x-stops[stop], dz = distance-stop*stride;
-        const radius = Math.sqrt(dx*dx+dz*dz);
-        const crater = (stop===0 || stop===4) ? 1.55*Math.exp(-.55*(radius-6.5)**2)-1.2*Math.exp(-radius*radius*.055) : 0;
+        const dx = x-stops[stop], z = stop*stride-distance;
+        const radius = Math.hypot(dx,z);
         const ridge = smooth((Math.abs(x)-5)/22)*11;
-        return crater+ridge*.43+(1.45+ridge)*rock(x*.14,distance*.14)+noise(x*1.55,distance*1.55)*.21;
+        const stone = rock(x*.14,distance*.14);
+        const base = ridge*.43+(1.45+ridge)*stone+noise(x*1.55,distance*1.55)*.21;
+        if(stop===0) return base+.88*Math.exp(-.55*(radius-5.8)**2);
+        if(stop===2) {
+          const shore = Math.hypot(dx,z*.8)+stone*.85;
+          return lerp(-.9,base,smooth((shore-4.7)/1.7)) + Math.exp(-1.6*(shore-6)**2)*(.74+stone)*smooth((5-z)/6);
+        }
+        if(stop===3) {
+          const wall = smooth((Math.abs(dx-riverX(z)*.67)-1.7)/3.3);
+          const canyon = wall*(3.8+stone*4.2+Math.sin(z*1.8)*.24)-.08;
+          return lerp(base,canyon,(1-smooth((Math.abs(z)-8)/6))*(1-smooth((Math.abs(dx)-5)/7))*smooth((10-z)/6));
+        }
+        if(stop===4) {
+          const mountain = Math.max(0,6.25-Math.abs(dx+.5)*1.22-Math.abs(z+.6)*1.4,
+            4.7-Math.abs(dx-2.9)*1.45-Math.abs(z+2)*1.1,3.9-Math.abs(dx+3.6)*1.6-Math.abs(z-1)*1.2);
+          return base+mountain*(.94+.34*rock(dx*1.5,z*.8));
+        }
+        if(stop===5) return base+.8*(1-smooth((radius-2)/2));
+        if(stop===6) return base*(.16+.84*smooth((z-5)/10));
+        return base;
       }
       const rows = lightweight ? 440 : 810;
-      const columns = lightweight ? 134 : 265;
+      const columns = lightweight ? 156 : 244;
       const terrain = new THREE.PlaneGeometry(108,320,columns,rows);
       terrain.rotateX(-Math.PI/2);
       terrain.translate(0,0,-128);
@@ -960,13 +827,16 @@
           vec2 grid=fract(local.xz*3.)-.5;
           float reliefDots=1.-smoothstep(.02,.10,length(grid));
           color+=vec3(.19,.46,1.)*(.55*reliefDots+.23*(1.-smoothstep(.07,.8,contour)))*(1.-smoothstep(12.,34.,d));
+          float altitude=local.y+grain.z*.8+normal.y-.6;
+          float snow=smoothstep(1.3,2.2,altitude)*(1.-smoothstep(6.,9.,length(local.xz-vec2(-3.,-140.))));
+          color=mix(color,(vec3(.22,.32,.51)+vec3(.78,.76,.72)*facing)*(.67+.48*grain.z),snow);
           color*=smoothstep(1.,9.,d);
           color=mix(color,vec3(.068,.128,.25),smoothstep(16.,54.,d));
-          color*=1.-smoothstep(38.,76.,d);
+          color*=1.-smoothstep(48.,100.,d);
           gl_FragColor=vec4(color,1.);
         }`});
       ground.add(new THREE.Mesh(terrain,surface));
-      const beacons = [];
+      const landmarks = [];
       const glowCanvas = document.createElement('canvas');
       glowCanvas.width = glowCanvas.height = 128;
       const ctx = glowCanvas.getContext('2d');
@@ -975,68 +845,229 @@
       ctx.fillStyle=glow;
       ctx.fillRect(0,0,128,128);
       const lightMap = new THREE.CanvasTexture(glowCanvas);
-      const beamMaterial = new THREE.MeshBasicMaterial({color:0x8fc1ff});
-      const stone = new THREE.MeshStandardMaterial({color:0x192335,roughness:.55,metalness:.5});
-      const sunlight = new THREE.DirectionalLight(0x689bff,6);
+      const ice = new THREE.MeshBasicMaterial({color:0xe4f3ff});
+      const blue = new THREE.MeshBasicMaterial({color:0x529aff});
+      const graphite = new THREE.MeshStandardMaterial({color:0x404959,flatShading:true,roughness:.8});
+      const silver = new THREE.MeshStandardMaterial({color:0xb3c6df,metalness:.32,roughness:.48});
+      const sunlight = new THREE.DirectionalLight(0xa9caff,3.2);
       sunlight.position.set(-3,5,2);
-      ground.add(sunlight,new THREE.AmbientLight(0xbdd6ff,1));
-      stops.forEach((x,index) => {
-        const beacon = new THREE.Group();
-        ground.add(beacon);
-        beacons.push(beacon);
-        beacon.position.set(x,0,-stride*index);
-        function light(x,y,width,height) {
-          const sprite = new THREE.Sprite(new THREE.SpriteMaterial({map:lightMap,blending:THREE.AdditiveBlending,depthWrite:false}));
-          sprite.position.set(x,y,.18);
-          sprite.scale.set(width,height,1);
-          beacon.add(sprite);
+      const rim = new THREE.DirectionalLight(0x417eff,4);
+      rim.position.set(2,1,-3);
+      ground.add(sunlight,rim,new THREE.AmbientLight(0xbbcfff,.65));
+      const point = (x,y,z) => new THREE.Vector3(x,y,z);
+      function mesh(parent,shape,material,x=0,y=0,z=0) {
+        const object = new THREE.Mesh(shape,material);
+        object.position.set(x,y,z);
+        parent.add(object);
+        return object;
+      }
+      function light(parent,x,y,z,width,height=width) {
+        const sprite = new THREE.Sprite(new THREE.SpriteMaterial({map:lightMap,blending:THREE.AdditiveBlending,depthWrite:false}));
+        sprite.position.set(x,y,z);
+        sprite.scale.set(width,height,1);
+        parent.add(sprite);
+        return sprite;
+      }
+      function strand(parent,path,thickness,material,steps=40) {
+        return mesh(parent,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(path),steps,thickness,6),material);
+      }
+      function boulder(parent,x,y,z,width,height,depth) {
+        const shape = new THREE.IcosahedronGeometry(1,width>.7?4:1);
+        const vertices = shape.attributes.position;
+        for(let i=0;i<vertices.count;i++) {
+          const u=vertices.getX(i), v=vertices.getY(i), w=vertices.getZ(i);
+          const roughness=.78+.45*noise(u*4+y,w*4+v*2);
+          const taper=roughness*(1+Math.min(0,v)*.55);
+          vertices.setXYZ(i,u*taper*width,Math.min(.15,v*roughness)*height,w*taper*depth);
         }
-        function beam(x,height) {
-          const column = new THREE.Mesh(new THREE.CylinderGeometry(.013,.04,height+2,8),beamMaterial);
-          column.position.set(x,height/2-1,0);
-          beacon.add(column);
-          light(x,height/2,1.2,height*2.4);
-          light(x,height,1.8,1.8);
-          light(x,.25,6,5);
+        return mesh(parent,shape,graphite,x,y,z);
+      }
+      function crystals(group) {
+        const crystal = new THREE.ShaderMaterial({uniforms:{time:{value:0}},vertexShader,fragmentShader:`
+          varying vec3 local;
+          uniform float time;
+          void main(){
+            vec3 facet=normalize(cross(dFdx(local),dFdy(local)));
+            vec3 ray=refract(vec3(0.,0.,-1.),facet,.68);
+            vec3 inner=local+ray*.67;
+            float seam=abs(sin(inner.x*3.2+inner.y*6.7+inner.z*4.6));
+            float core=exp(-3.2*abs(inner.x+.16*sin(time*.65+local.y*4.)));
+            float sheen=pow(1.-abs(facet.z),2.)+.28*abs(facet.x);
+            vec3 color=mix(vec3(.016,.054,.17),vec3(.13,.48,1.),core*.95+seam*.24);
+            color+=vec3(.36,.66,1.)*(sheen+.21*pow(seam,14.));
+            color+=vec3(.62,.84,1.)*smoothstep(.62,1.,local.y)*(.35+facet.y);
+            gl_FragColor=vec4(color,1.);
+          }`});
+        const shard = new THREE.CylinderGeometry(1,.86,1,6,4);
+        shard.translate(0,.5,0);
+        const vertices = shard.attributes.position;
+        for(let i=0;i<vertices.count;i++) {
+          const y=vertices.getY(i);
+          if(y===1) vertices.setXYZ(i,.21,1,0);
+          else if(y===.75) vertices.setY(i,y+vertices.getZ(i)*.07);
         }
-        function hoop(radius,y,tilt,offset=0) {
-          const arch = new THREE.Mesh(new THREE.TorusGeometry(radius,.024,6,96),beamMaterial);
-          arch.position.set(0,y,offset);
-          arch.rotation.x=tilt;
-          beacon.add(arch);
+        for(let i=0;i<23;i++) {
+          const angle=i*2.4, reach=i===0?0:Math.sqrt(i/22)*2;
+          const size=i===0?6.4:1.3+3.7*(1-reach/2)+random()*1.3;
+          const width=size*(.095+random()*.055);
+          const piece=mesh(group,shard,crystal,Math.cos(angle)*reach,-.65,Math.sin(angle)*reach);
+          piece.rotation.set(.29*piece.position.z,angle,-.36*piece.position.x-.1,'ZXY');
+          piece.scale.set(width,size,width);
+          boulder(group,piece.position.x*1.28,.2,piece.position.z*1.28,.6,.85,.55);
         }
-        if(index===0) {
-          beam(0,4.6);
-          for(let i=0;i<3;i++) hoop(2.45-i*.52,2.25+i*.51,Math.PI/2-.11*i);
-        } else if(index===1 || index===4) {
-          const columns = index===1 ? [2.5,4,6,3.4,1.8] : [3,5,4];
-          columns.forEach((height,i) => {
-            const dx=(i-(columns.length-1)/2)*1.35;
-            const pillar = new THREE.Mesh(new THREE.BoxGeometry(.98,height+2,.98),stone);
-            pillar.position.set(dx,height/2-1,-.7);
-            pillar.rotation.y=.55;
-            beacon.add(pillar);
-            beam(dx,height);
-          });
-          if(index===4) hoop(3.5,2.3,.1,-1.5);
-        } else if(index===2) {
-          const crystal = new THREE.Mesh(new THREE.OctahedronGeometry(2.45,1),new THREE.MeshBasicMaterial({color:0x539bff,wireframe:true}));
-          crystal.position.y=3.2;
-          beacon.add(crystal);
-          light(0,3.2,9,9);
-          hoop(3.3,3.2,1.16);
-        } else if(index===3) {
-          for(let i=0;i<6;i++) hoop(3.3,1.5,0,-i*2.1);
-          light(0,1.5,7,7);
-        } else if(index===5) {
-          for(let i=-5;i<=5;i++) beam(i*.72,3+2*Math.cos(i*.93));
-        } else {
-          beam(0,21);
-          hoop(3.4,2.2,1.5);
-          light(0,.7,14,14);
+        light(group,0,2,-1,10,11);
+        const heart=light(group,0,1,2.3,6,3.8);
+        return time => {
+          crystal.uniforms.time.value=time;
+          heart.material.opacity=.54+.18*Math.sin(time*.9);
+        };
+      }
+      function islands(group) {
+        const ledges=content.work.map((role,index) => {
+          const x=(index-1.5)*2.46, y=5.35-index*1.07, z=Math.sin(index*2)*1.05;
+          const size=index===0?1.24:.88;
+          boulder(group,x,y,z,size,size*1.84,size*.9);
+          for(let i=0;i<12;i++) {
+            const radius=.04+random()*.14;
+            boulder(group,x+(random()-.5)*size*1.9,y-random()*2.1,z+random()*.75,radius,radius*1.5,radius);
+          }
+          const top=point(x,y+size*.33,z);
+          light(group,x,top.y,z,index===0?5:2.6,index===0?2.8:1.35);
+          mesh(group,new THREE.SphereGeometry(index===0?.12:.07,16,12),ice,...top.toArray());
+          return top;
+        });
+        for(let i=1;i<ledges.length;i++) {
+          const start=ledges[i-1],end=ledges[i];
+          const middle=start.clone().lerp(end,.5);
+          middle.y+=.44;
+          middle.z+=.52;
+          strand(group,[start,middle,end],.026,blue);
+          strand(group,[start,middle,end],.015,ice).position.y=.024;
         }
+        return time => { group.position.y=.1*Math.sin(time*.65) };
+      }
+      function lake(group) {
+        const orbs=projects.map((project,index) => {
+          const angle=index*2.38;
+          const orb=mesh(group,new THREE.SphereGeometry(index===0?.19:.12,24,16),ice,
+            (index-2.5)*1.27,2.55+1.12*Math.sin(angle),Math.cos(angle)*1.1);
+          light(orb,0,0,.1,index===0?3.5:2.3);
+          return orb;
+        });
+        const water = new THREE.ShaderMaterial({uniforms:{orbs:{value:orbs.map(orb=>orb.position)}},vertexShader,fragmentShader:`
+          varying vec3 local;
+          uniform vec3 orbs[${orbs.length}];
+          uniform mat4 modelMatrix;
+          void main(){
+            vec3 eye=cameraPosition-(modelMatrix*vec4(local,1.)).xyz;
+            vec3 reflection=reflect(-normalize(eye),vec3(0.,1.,0.));
+            float radius=length(local.xz*vec2(1.,.8));
+            float haze=1.-smoothstep(.05,.56,reflection.y);
+            vec3 color=vec3(.012,.027,.061)+vec3(.09,.25,.54)*haze;
+            color+=vec3(.05,.15,.34)*smoothstep(4.9,5.7,radius);
+            for(int i=0;i<${orbs.length};i++){
+              vec3 delta=orbs[i]-local;
+              float dist=length(cross(delta,reflection));
+              color+=vec3(.14,.45,.97)*exp(-dist*3.4)+vec3(.63,.77,.96)*(1.-smoothstep(.05,.15,dist));
+            }
+            gl_FragColor=vec4(color,1.);
+          }`});
+        const surface = new THREE.CircleGeometry(5.95,96);
+        surface.rotateX(-Math.PI/2);
+        surface.scale(1,1,1.23);
+        mesh(group,surface,water);
+        return time => orbs.forEach((orb,index) => {
+          orb.position.y=2.55+1.12*Math.sin(index*2.38)+.11*Math.sin(time*.63+index);
+        });
+      }
+      function canyon(group) {
+        const path=Array.from({length:97},(_,index) => {
+          const z=index/6-9;
+          return point(riverX(z),.1,z);
+        });
+        strand(group,path,.186,blue,160).scale.y=.52;
+        strand(group,path,.074,ice,160).position.y=.05;
+        const markers=content.origins.map((entry,index) => {
+          const {x,z}=path[10+index*12];
+          const bank=x+(index%2?.62:-.62);
+          boulder(group,bank,.38,z,.17,.65,.16);
+          mesh(group,new THREE.SphereGeometry(.069,12,8),ice,bank,.53,z);
+          return light(group,bank,.53,z,1.8);
+        });
+        const current=light(group,0,.3,0,2.5,1.4);
+        return time => {
+          const z=7-(time*1.4)%16;
+          current.position.set(riverX(z),.3,z);
+          current.material.opacity=smooth((7-Math.abs(z+1))/2);
+          markers.forEach((marker,index) => {marker.material.opacity=.7+.19*Math.cos(index+time)});
+        };
+      }
+      function ridge(group) {
+        const flakes = new THREE.BufferGeometry();
+        const positions = new THREE.BufferAttribute(new Float32Array(3*(lightweight?360:850)),3);
+        for(let i=0;i<positions.count;i++) positions.setXYZ(i,random()*16-8,random()*10,random()*10-4);
+        flakes.setAttribute('position',positions);
+        const snow = new THREE.Points(flakes,new THREE.PointsMaterial({color:0xe5efff,size:.044,transparent:true,opacity:.83,depthWrite:false}));
+        group.add(snow);
+        return time => {
+          snow.position.x=.38*Math.sin(time*.55);
+          for(let i=0;i<positions.count;i++) positions.setY(i,10-((i*7.152+time*(.28+.06*(i%7)))%10));
+          positions.needsUpdate=true;
+        };
+      }
+      function observatory(group) {
+        function dish(x,y,z,size,angle) {
+          const base=new THREE.Group();
+          base.position.set(x,y,z);
+          base.scale.setScalar(size);
+          group.add(base);
+          mesh(base,new THREE.CylinderGeometry(.82,1.16,1.9,32),graphite,0,-.2);
+          mesh(base,new THREE.CylinderGeometry(.84,.84,.045,32),blue,0,.58);
+          mesh(base,new THREE.CylinderGeometry(.23,.45,1.5,24),silver,0,1.24);
+          const bowl=new THREE.Group();
+          bowl.position.y=1.93;
+          bowl.rotation.set(.39,0,angle,'ZXY');
+          base.add(bowl);
+          const profile=Array.from({length:17},(_,index)=>new THREE.Vector2(index/8,index*index*.003));
+          mesh(bowl,new THREE.LatheGeometry(profile,48),silver);
+          for(let i=0;i<4;i++) {
+            const phase=i*tau/4;
+            strand(bowl,[point(Math.cos(phase)*1.95,.74,Math.sin(phase)*1.95),point(0,1.82,0)],.025,graphite,2);
+          }
+          mesh(bowl,new THREE.SphereGeometry(.11,16,12),ice,0,1.84);
+          light(bowl,0,1.84,0,2);
+          return bowl;
+        }
+        silver.side=THREE.DoubleSide;
+        dish(-3.1,.25,-.5,.48,-.6);
+        dish(3.2,.2,-1.1,.6,-.33);
+        const receiver=dish(0,.97,0,1,-.47);
+        const pulse=light(receiver,0,2,0,1.4);
+        const ray=mesh(receiver,new THREE.CylinderGeometry(.009,.022,6,8),new THREE.MeshBasicMaterial({color:0x79aeff,transparent:true,depthWrite:false}),0,4.84);
+        return time => {
+          const phase=time*.25%1;
+          pulse.position.y=1.84+6*phase;
+          pulse.material.opacity=Math.sin(phase*Math.PI);
+          ray.material.opacity=.09+.29*pulse.material.opacity;
+        };
+      }
+      function horizon(group) {
+        const star=light(group,0,5,0,3.5);
+        light(group,0,5,0,3.3,.1);
+        light(group,0,5,0,.1,3.3);
+        light(group,0,5,0,10);
+        mesh(group,new THREE.SphereGeometry(.065,16,12),ice,0,5);
+        light(group,0,.65,0,21,1.9);
+        return time => {star.material.opacity=.77+.18*Math.sin(time*.7)};
+      }
+      const builders = [crystals,islands,lake,canyon,ridge,observatory,horizon];
+      builders.forEach((build,index) => {
+        const group = new THREE.Group();
+        ground.add(group);
+        group.position.set(stops[index],0,-stride*index);
+        landmarks.push({group,animate:build(group)});
       });
-      return function draw({width,height,x,y,radius,descent,travel}) {
+      return function draw({width,height,x,y,radius,descent,travel,time}) {
         const dpr = Math.min(devicePixelRatio,lightweight?1.25:1.5);
         if(canvas.width!==Math.floor(width*dpr) || canvas.height!==Math.floor(height*dpr)) {
           renderer.setPixelRatio(dpr);
@@ -1045,31 +1076,41 @@
         planet.visible = descent<.72;
         ground.visible = !planet.visible;
         if(planet.visible) {
+          const margin=Math.ceil(radius*1.03+3);
+          renderer.setScissor(Math.floor(x-margin),Math.floor(height-y-margin),2*margin,2*margin);
+          renderer.setScissorTest(descent===0);
+          planet.rotation.z=time*.044;
           const focal = height/(2*Math.tan(camera.fov*Math.PI/360));
           camera.position.set(0,0,Math.hypot(1,focal/radius));
           camera.lookAt(0,0,0);
           camera.setViewOffset(width,height,width/2-x,height/2-y,width,height);
         } else {
+          renderer.setScissorTest(false);
           const start=Math.floor(travel), finish=Math.min(6,start+1), phase=travel-start;
           const elevation = Math.sin(phase*Math.PI);
           const approach = 1-smooth((descent-.72)/.28);
           const focusX = lerp(stops[start],stops[finish],phase);
           const distance = travel*stride;
           const compact = width<=900;
-          const eyeHeight = 3.55+elevation*3.5+approach*28;
+          const overlook = smooth(1-Math.abs(travel-2))+smooth(1-Math.abs(travel-3));
+          const basin = smooth(1-Math.abs(travel-2));
+          const chain = smooth(1-Math.abs(travel-1));
+          const eyeHeight = 4.35+elevation*3.5+approach*28+overlook*4.6+basin*2;
           const firstRow = Math.max(0,Math.floor((distance-2)*rows/320));
           const visibleRows = Math.min(rows-firstRow,Math.ceil(122*rows/320));
           terrain.setDrawRange((rows-firstRow-visibleRows)*columns*6,visibleRows*columns*6);
-          const eyeZ = (compact?Math.max(18,9.1*height/width):16)-distance;
+          const eyeZ = (compact?Math.max(21,14.7*height/width):Math.max(16+chain*4+basin*7, (20+chain*6+basin*10)*height/width))-distance;
           camera.position.set(focusX+Math.sin(travel*Math.PI)*5,eyeHeight,eyeZ);
-          camera.lookAt(focusX,2.25,-distance);
+          camera.lookAt(focusX,2.55-overlook*1.36,-distance);
           const screenX = compact ? .5+.24*smooth(travel-5) : .218+.49*smooth(travel-5);
-          const screenY = compact ? .45+.26*smooth(travel-5) : .645;
+          const screenY = compact ? .42+.34*smooth(travel-5) : .645-.045*basin;
           camera.setViewOffset(width,height,(.5-screenX)*width,(.5-screenY)*height,width,height);
-          beacons.forEach((beacon,index) => {
+          landmarks.forEach(({group,animate},index) => {
             const scale = smooth((.91-Math.abs(index-travel))/.4);
-            beacon.visible = scale>0;
-            beacon.scale.setScalar(scale);
+            group.visible = scale>0;
+            if(!group.visible) return;
+            group.scale.setScalar(scale);
+            animate(time);
           });
         }
         renderer.render(world,camera);
@@ -1078,7 +1119,6 @@
 
     const universe = select('.universe');
     const fallback = select('#fallback');
-    const face = select('.portrait');
     const heroPanel = select('.hero');
     const stars = select('.stars');
     const waypoints = all('.bar .links a,.rail a,.toc a');
@@ -1143,16 +1183,9 @@
       const width=innerWidth, height=innerHeight;
       const mobile=width<=720;
       const panelHeight=heroPanel.offsetHeight;
-      const textTop=select('.identity').offsetTop;
-      const size=mobile?Math.min(width*.97,(textTop-50)*1.11):Math.min(width*.442,panelHeight*.68,810);
-      const faceX=width*(mobile?.5:.742);
-      const faceY=mobile?textTop-size*.91:panelHeight*.508-size*.465;
-      face.style.setProperty('--size',size+'px');
-      face.style.setProperty('--face',faceX+'px');
-      face.style.setProperty('--hair',faceY+'px');
-      const radius=mobile?Math.min(width*.404,(textTop-60)*.47):Math.min(width*.236,panelHeight*.335,418);
-      const x=faceX-radius*(mobile?.061:.19);
-      const y=mobile?textTop*.49+26:panelHeight*.458;
+      const radius=mobile ? 45 : Math.min(58,width*.05);
+      const x=width*(mobile?.965:.949)-radius*1.32;
+      const y=(mobile?72:Math.min(112,Math.max(80,height*.108)))+radius*1.28;
       layout={width,height,x,y,radius,stops:sections.map(section => section.offsetTop),pin:Math.max(0,sections[0].offsetHeight-panelHeight)};
       current=undefined;
       target=undefined;
@@ -1178,7 +1211,7 @@
       if(reading) return;
       const descent=clamp(position/Math.max(1,stops[1]-height*.12));
       let travel=0;
-      for(let i=2;i<stops.length;i++) travel+=smooth((position-stops[i]+height*.86)/(.99*height));
+      for(let i=2;i<stops.length;i++) travel+=smooth((position-stops[i]+height*.86)/(.86*height));
       const nextTarget=reduced.matches ? active : descent+travel;
       heroPanel.style.opacity=reduced.matches ? 1 : 1-smooth((descent-.065)/.37);
       heroPanel.inert=!reduced.matches && descent>.45;
@@ -1203,7 +1236,7 @@
       const {width,height}=layout;
       const descent=clamp(flight), travel=Math.max(0,flight-1);
       const focus=smooth(descent/.72);
-      const radius=layout.radius*Math.exp(Math.min(descent,.72)**1.7*4.7);
+      const radius=layout.radius*Math.exp(Math.min(descent,.72)**1.34*6.3);
       const x=lerp(layout.x,width*.58,focus);
       const y=lerp(layout.y,height*.45+radius*.87,focus)-Math.max(0,scrollY-layout.pin)*(1-focus);
       universe.style.setProperty('--x',x+'px');
@@ -1213,7 +1246,8 @@
       universe.style.setProperty('--land',smooth((descent-.71)/.27));
       universe.style.setProperty('--mist',smooth(1-Math.abs(descent-.72)/.165));
       stars.style.transform=`translateY(${-height*(descent*.07+travel*.016)}px)`;
-      (draw || drawFallback)({width,height,x,y,radius,descent,travel});
+      (draw || drawFallback)({width,height,x,y,radius,descent,travel,time:reduced.matches?0:now*.001});
+      if(draw && !reduced.matches) requestPaint();
     }
     function setMode() {
       document.body.classList.toggle('read',reading);
