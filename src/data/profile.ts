@@ -5,7 +5,7 @@ export const profile = {
   url: "https://jferreiros.com",
   image: "https://jferreiros.com/me.jpg",
   summary:
-    "I take AI agents from idea to production, side by side with the teams that use them. Startup enthusiast; building BuildyLab.",
+    "I build AI agents that real teams and customers use every day, and the systems underneath that make them safe to trust.",
   availability: "Open to interesting conversations.",
   links: {
     github: "https://github.com/jferreiros",
@@ -21,10 +21,13 @@ export const profile = {
       start: "2026-05",
       end: null,
       summary:
-        "Product team of VIVLA, a Madrid proptech for co-ownership of second homes (~50 homes, ~400 owners). Works side by side with Customer Support, Operations and Interior Design. Owns the main back-office, built the chat in the owner app, and builds the agentic layer on top: Lola, the AI agent for owners, an MCP tool layer with Claude widgets for the team, and invoice automation.",
+        "Designs and builds the AI layer that VIVLA's owners and operating teams use every day. VIVLA is a Madrid proptech where ~400 owners share ~50 second homes. Works forward-deployed with Customer Support, Operations and Interior Design and owns each fix from discovery to production.",
       highlights: [
-        "Agents built with Mastra and the Vercel AI SDK, tools exposed over MCP, evals and Langfuse tracing.",
-        "AI-native workflow: Claude Code, Cursor and Conductor with parallel agents and spec-driven development.",
+        "Designed the three layers every agent runs on: a back-office MCP server with 250+ tools, each with a role, scope and read/write risk level checked in CI; Atlas, a knowledge brain with reranking and cited sources; and concierge agents with guardrails, evals and tracing (NestJS, Mastra, Vercel AI SDK, Langfuse).",
+        "Built Lola, the AI concierge that runs first-line support for owners in the app chat: 380+ owners in 1,300+ conversations.",
+        "Brought the team's daily work into Claude with 15 interactive MCP widgets: 2,100+ owner messages answered and 500+ ticket updates in 30 days.",
+        "Automated supplier invoices from inbox to bank (~300 a month, OCR, matching, Qonto reconciliation); 93% land on the right home.",
+        "Shipped internal agents: a support copilot in Slack, an analytics agent with read-only SQL over a semantic layer, and a WhatsApp assistant.",
       ],
     },
     {
@@ -33,18 +36,19 @@ export const profile = {
       role: "Full Stack Developer",
       start: "2025-04",
       end: "2026-05",
-      summary: "Consumer mobile app and internal product suite.",
+      summary: "Joined to rebuild the owner app and ended up owning the back-office every team works in and the chat owners use to reach the team.",
       highlights: [
-        "Rebuilt the consumer mobile app from scratch (React Native + Expo) for 300+ clients, with a WhatsApp-grade support chat.",
-        "Pitched and built an internal suite used daily by operations and marketing: ticketing that replaced Zendesk, in-app surveys, event-driven notifications (React, TanStack Query, NestJS, PostgreSQL).",
+        "Rebuilt the owner app from scratch in React Native and Expo, with a WhatsApp-style support chat that carries ~200 messages a day.",
+        "Took the initiative to build the back-office while operations lived in Airtable: 29 modules where 20 people log ~11,700 actions a month.",
+        "Replaced Zendesk with in-house ticketing with SLAs, built a notification engine sending 6,000+ messages a month, and launched owner surveys (1,160+ responses, team score 57 to 84).",
       ],
     },
     {
-      company: "Meetoptics",
+      company: "MEETOPTICS",
       role: "Full Stack Developer",
       start: "2024-03",
       end: "2025-04",
-      summary: "Search engine for optics and photonics: 100,000+ products from 126 suppliers. Helped ship features across search, filters and quote requests (Vue.js, Node.js, AWS).",
+      summary: "Search engine for optics and photonics: 100,000+ products from 126 suppliers. Rebuilt the search filters and built the quote-request flow on serverless AWS (Vue.js, Node.js, Lambda).",
       highlights: [],
     },
     {
@@ -52,7 +56,7 @@ export const profile = {
       role: "Full Stack Developer",
       start: "2021-10",
       end: "2024-03",
-      summary: "Systems behind 5M+ marketing emails a day (React, TypeScript, Symfony, AWS, Kubernetes).",
+      summary: "Worked on every layer of a platform sending 5M+ emails a day: React and Angular apps, Node.js and PHP services, Docker and Kubernetes on AWS, and Python workflows on Airflow.",
       highlights: [],
     },
   ],
@@ -60,7 +64,6 @@ export const profile = {
     { name: "BuildyLab", url: "https://buildylab.com", since: "2026", summary: "AI studio: AI working inside real businesses." },
     { name: "Pampa Boats", url: "https://pampaboats.com", since: "2024", summary: "Boat rental company in Cambrils, run with my father. I automated it: booking system, marketing site, finance dashboards and GPS on the boats." },
     { name: "Setalú", url: "https://setalu.com", since: "2025", summary: "Lamp brand: parametric 3D-printed designs sold on Shopify." },
-    { name: "Flipr", url: "https://flipr.jferreiros.com", since: "2025", summary: "Deal-hunting platform built about 90% with AI agents." },
     { name: "Argenpats", url: "https://argenpats.com", since: "2024", summary: "Directory of Argentine businesses in Barcelona." },
     { name: "Kiki Empanadas", since: "2025", summary: "Helped my mother launch a catering business." },
   ],
@@ -80,7 +83,7 @@ export const profile = {
   skills: {
     "AI & agents": ["Mastra", "Vercel AI SDK", "MCP", "Langfuse", "Evals", "Claude Code", "Cursor"],
     Frontend: ["React", "React Native", "Expo", "Astro", "TanStack", "Tailwind CSS", "TypeScript"],
-    Backend: ["Node.js", "Hono", "NestJS", "PostgreSQL", "Supabase", "Drizzle"],
+    Backend: ["Node.js", "NestJS", "Hono", "Python", "PostgreSQL", "Supabase", "Drizzle"],
     Infra: ["Vercel", "Coolify", "Docker", "Cloudflare", "AWS"],
   },
   education: "One year of mechanical engineering and six months of industrial design, then self-taught.",
